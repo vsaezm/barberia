@@ -1,0 +1,8 @@
+[
+  {"ParameterKey":"VpcId","ParameterValue":"vpc-REEMPLAZAR"},
+  {"ParameterKey":"ManagerSubnetId","ParameterValue":"subnet-REEMPLAZAR-MANAGER"},
+  {"ParameterKey":"WorkerSubnetId","ParameterValue":"subnet-REEMPLAZAR-WORKER"},
+  {"ParameterKey":"AdminCidr","ParameterValue":"203.0.113.10/32"},
+  {"ParameterKey":"KeyName","ParameterValue":"REEMPLAZAR-KEYPAIR"},
+  {"ParameterKey":"InstanceProfileName","ParameterValue":"REEMPLAZAR-OUTPUT-DEL-STACK-CORE"}
+]

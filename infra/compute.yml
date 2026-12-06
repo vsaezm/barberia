@@ -1,0 +1,152 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Barberia EFT - dos nodos EC2 Swarm. Preparado, NO desplegar sin autorizacion de gasto.'
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  ManagerSubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Subred de la VPC indicada con ruta a Internet para paquetes, AWS y registro.
+  WorkerSubnetId:
+    Type: AWS::EC2::Subnet::Id
+  AdminCidr:
+    Type: String
+    Description: Una sola IPv4 autorizada para SSH; tambien debe cubrir el runner de despliegue.
+    AllowedPattern: '(\d{1,3}\.){3}\d{1,3}/32'
+  KeyName:
+    Type: AWS::EC2::KeyPair::KeyName
+  InstanceProfileName:
+    Type: String
+    Description: Output InstanceProfile del stack infra/cloud.yml.
+  InstanceType:
+    Type: String
+    Default: t3.medium
+    AllowedValues: [t3.medium, t3.large]
+  AmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+Resources:
+  SwarmSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: SSH restringido; trafico Swarm solo entre miembros; sin APIs publicas
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: !Ref AdminCidr
+      SecurityGroupEgress:
+        - IpProtocol: '-1'
+          CidrIp: 0.0.0.0/0
+  ManagerControl:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref SwarmSecurityGroup
+      SourceSecurityGroupId: !Ref SwarmSecurityGroup
+      IpProtocol: tcp
+      FromPort: 2377
+      ToPort: 2377
+  GossipTcp:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref SwarmSecurityGroup
+      SourceSecurityGroupId: !Ref SwarmSecurityGroup
+      IpProtocol: tcp
+      FromPort: 7946
+      ToPort: 7946
+  GossipUdp:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref SwarmSecurityGroup
+      SourceSecurityGroupId: !Ref SwarmSecurityGroup
+      IpProtocol: udp
+      FromPort: 7946
+      ToPort: 7946
+  OverlayUdp:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref SwarmSecurityGroup
+      SourceSecurityGroupId: !Ref SwarmSecurityGroup
+      IpProtocol: udp
+      FromPort: 4789
+      ToPort: 4789
+  OverlayEncryption:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref SwarmSecurityGroup
+      SourceSecurityGroupId: !Ref SwarmSecurityGroup
+      IpProtocol: '50'
+  NodeLaunchTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateData:
+        ImageId: !Ref AmiId
+        InstanceType: !Ref InstanceType
+        KeyName: !Ref KeyName
+        IamInstanceProfile:
+          Name: !Ref InstanceProfileName
+        MetadataOptions:
+          HttpEndpoint: enabled
+          HttpTokens: required
+          HttpPutResponseHopLimit: 2
+        CreditSpecification:
+          CpuCredits: standard
+        BlockDeviceMappings:
+          - DeviceName: /dev/xvda
+            Ebs:
+              Encrypted: true
+              VolumeType: gp3
+              VolumeSize: 20
+              DeleteOnTermination: false
+        UserData:
+          Fn::Base64: |
+            #!/bin/bash
+            set -euo pipefail
+            dnf install -y docker python3 openssl
+            systemctl enable --now docker
+            usermod -aG docker ec2-user
+            mkdir -p /opt/barberia
+            # El bootstrap no inicia Swarm ni revela tokens; ver scripts/bootstrap-swarm.sh.
+  Manager:
+    Type: AWS::EC2::Instance
+    Properties:
+      LaunchTemplate:
+        LaunchTemplateId: !Ref NodeLaunchTemplate
+        Version: !GetAtt NodeLaunchTemplate.LatestVersionNumber
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          AssociatePublicIpAddress: true
+          SubnetId: !Ref ManagerSubnetId
+          GroupSet: [!Ref SwarmSecurityGroup]
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-manager'
+  Worker:
+    Type: AWS::EC2::Instance
+    Properties:
+      LaunchTemplate:
+        LaunchTemplateId: !Ref NodeLaunchTemplate
+        Version: !GetAtt NodeLaunchTemplate.LatestVersionNumber
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          AssociatePublicIpAddress: true
+          SubnetId: !Ref WorkerSubnetId
+          GroupSet: [!Ref SwarmSecurityGroup]
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-worker'
+Outputs:
+  ManagerInstanceId:
+    Value: !Ref Manager
+  WorkerInstanceId:
+    Value: !Ref Worker
+  ManagerPrivateIp:
+    Value: !GetAtt Manager.PrivateIp
+  WorkerPrivateIp:
+    Value: !GetAtt Worker.PrivateIp
+  ManagerPublicIp:
+    Value: !GetAtt Manager.PublicIp
+  WorkerPublicIp:
+    Value: !GetAtt Worker.PublicIp
+  SecurityGroupId:
+    Value: !Ref SwarmSecurityGroup

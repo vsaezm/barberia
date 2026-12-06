@@ -1,0 +1,42 @@
+name: barberia-eft-phase09
+services:
+  manager:
+    image: docker:29-dind
+    privileged: true
+    hostname: eft-manager
+    environment:
+      DOCKER_TLS_CERTDIR: ''
+    command: [dockerd, '--host=unix:///var/run/docker.sock', '--storage-driver=overlay2']
+    volumes: [manager-data:/var/lib/docker]
+    networks: [control]
+    healthcheck:
+      test: [CMD, docker, info]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  worker:
+    image: docker:29-dind
+    privileged: true
+    hostname: eft-worker
+    environment:
+      DOCKER_TLS_CERTDIR: ''
+    command: [dockerd, '--host=unix:///var/run/docker.sock', '--storage-driver=overlay2']
+    volumes: [worker-data:/var/lib/docker]
+    networks: [control]
+    healthcheck:
+      test: [CMD, docker, info]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+networks:
+  control:
+    internal: true
+    labels:
+      com.barberia.eft.workspace: ${BARBERIA_EFT_WORKSPACE:?Use scripts/phase09.py}
+volumes:
+  manager-data:
+    labels:
+      com.barberia.eft.workspace: ${BARBERIA_EFT_WORKSPACE:?Use scripts/phase09.py}
+  worker-data:
+    labels:
+      com.barberia.eft.workspace: ${BARBERIA_EFT_WORKSPACE:?Use scripts/phase09.py}

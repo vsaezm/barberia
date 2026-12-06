@@ -42,6 +42,12 @@ jobs:
           npx --yes newman@6 run postman/API_Barberia.postman_collection.json --bail --reporters cli,junit --reporter-junit-export postman-results.xml
       - name: Test serverless handler without cloud access
         run: python3 scripts/test_lambda.py
+      - name: Validate infrastructure without AWS access
+        run: |
+          python3 -m pip install cfn-lint==1.61.0
+          cfn-lint -t infra/cloud.yml infra/compute.yml
+          bash -n scripts/bootstrap-swarm.sh
+          bash -n scripts/deploy.sh
       - name: Verify persistence across JVM restarts
         run: python3 scripts/test_persistence.py
       - name: Archive test reports and jars

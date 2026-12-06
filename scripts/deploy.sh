@@ -2,8 +2,9 @@
 set -euo pipefail
 : "${API_IMAGE:?}" "${NOTIFICATION_IMAGE:?}" "${AWS_REGION:?}" "${QUEUE_URL:?}" "${TABLE_NAME:?}"
 test "$(docker info --format '{{.Swarm.ControlAvailable}}')" = true
-test "$(docker node ls -q | wc -l)" -ge 2
-docker secret inspect db_password >/dev/null
+docker node ls --format '{{.ManagerStatus}}|{{.Status}}|{{.Availability}}' |
+  awk -F'|' '$1=="" && $2=="Ready" && $3=="Active" {found=1} END{exit !found}'
+docker secret inspect "${DB_SECRET_NAME:-barberia-eft-db-password}" >/dev/null
 docker stack config --compose-file docker-compose.yml >/dev/null
 docker stack deploy --with-registry-auth -c docker-compose.yml barberia
 for i in $(seq 1 90); do
