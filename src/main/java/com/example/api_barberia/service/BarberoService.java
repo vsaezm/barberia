@@ -3,6 +3,7 @@ package com.example.api_barberia.service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.api_barberia.model.Barbero;
 import com.example.api_barberia.repository.BarberoRepository;
@@ -35,6 +36,11 @@ public class BarberoService {
     // aqui revisa que los datos esten bien, si algo falta devuelve un mensaje
     // de error, y si todo esta ok devuelve null (se que null raro pero es asi)
     public String validar(Barbero barbero) {
+        if ((barbero.getNombre() != null && barbero.getNombre().length() > 255)
+                || (barbero.getTelefono() != null && barbero.getTelefono().length() > 255)
+                || (barbero.getEspecialidad() != null && barbero.getEspecialidad().length() > 255)) {
+            return "Los campos de texto admiten como maximo 255 caracteres";
+        }
         if (barbero.getNombre() == null || barbero.getNombre().isBlank()) {
             return "El nombre es obligatorio";
         }
@@ -48,11 +54,13 @@ public class BarberoService {
     }
 
     public Barbero crear(Barbero barbero) {
+        barbero.setCitas(new java.util.ArrayList<>());
         barbero.setId(null); // el id lo pone la base de datos sola, por eso lo dejamos vacio
         return barberoRepository.save(barbero);
     }
 
     // devuelve el barbero ya actualizado, o null si no existia
+    @Transactional
     public Barbero actualizar(Long id, Barbero datosNuevos) {
         Barbero existente = buscarPorId(id);
         if (existente == null) {
@@ -65,6 +73,7 @@ public class BarberoService {
     }
 
     // devuelve true si se pudo borrar, false es porque no existia ese id
+    @Transactional
     public boolean eliminar(Long id) {
         if (!barberoRepository.existsById(id)) {
             return false;

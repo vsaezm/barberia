@@ -29,7 +29,7 @@ public class InicioController {
         rutas.put("Crear cita", "POST   /api/citas");
         rutas.put("Modificar cita", "PUT    /api/citas/{id}");
         rutas.put("Eliminar cita", "DELETE /api/citas/{id}");
-        rutas.put("Ver base de datos", "http://localhost:8080/h2-console");
+        rutas.put("Salud", "GET /actuator/health");
 
         Map<String, Object> respuesta = new LinkedHashMap<>();
         respuesta.put("mensaje", "API Barberia funcionando");

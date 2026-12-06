@@ -1,12 +1,22 @@
 # api_barberia
 
-API REST para una barbería, hecha en Java 17 con Spring Boot 3. Guarda barberos y sus citas, y permite crearlos, modificarlos, buscarlos y borrarlos.
+API REST para una barbería, hecha en Java 21 con Spring Boot 3. Guarda barberos y sus citas, y permite crearlos, modificarlos, buscarlos y borrarlos.
+
+La extensión EFT agrega un servicio de notificaciones, outbox transaccional, infraestructura AWS y despliegue Docker Swarm. Resultados reales y revisión de los 20 indicadores: [informe EFT](docs/INFORME-EFT.md). Instrucciones cloud: [guía](docs/GUIA-EJECUCION.md).
 
 La base de datos es H2 en memoria, así que no hay que instalar nada: los datos viven mientras la API está encendida y se borran al apagarla.
 
 ## Cómo levantarla
 
-Solo necesitas Java 17 o superior. Maven viene incluido en el proyecto:
+Necesitas JDK 21. Maven viene incluido en el proyecto. En este equipo:
+
+```powershell
+$env:JAVA_HOME='C:\Users\vicen\.jdks\temurin-21.0.12'
+$env:PATH="$env:JAVA_HOME\bin;$env:PATH"
+.\scripts\validate-local.ps1
+```
+
+La validación requiere Node.js/Newman y Python 3; admite Python portable en `.tools/python/` o `-Python RUTA`. Guarda resultados en `evidence/` y detiene sus procesos al terminar. No despliega cloud. Para compilar y arrancar manualmente:
 
 ```
 mvnw clean package
@@ -43,6 +53,14 @@ Al borrar un barbero se borran sus citas también. Hay 22 pruebas en la colecci�
 ## Base de datos
 
 La consola de H2 está en http://localhost:8080/h2-console. El JDBC URL es `jdbc:h2:mem:barberia_db`, el usuario `sa` y la contraseña queda vacía. Los datos de ejemplo los carga `data.sql` al arrancar.
+
+Para conservar datos entre reinicios en una demo local, ejecutar `java -jar target/api_barberia-0.0.1-SNAPSHOT.jar --spring.profiles.active=persistent`. Este perfil usa `data/barberia`, escritura síncrona y comienza sin datos de ejemplo. En cloud se usa PostgreSQL con Flyway; la ejecución real de ese perfil sigue pendiente.
+
+## Notificaciones y despliegue
+
+Compilar con `.\mvnw.cmd -B -f notificaciones/pom.xml clean verify`. El JAR está en `notificaciones/target/`; escucha en 8081. La consulta `/api/notificaciones/{citaId}` requiere DynamoDB y credenciales AWS; sus pruebas locales sustituyen ese acceso por un mock. Las lecturas usan JPA y se prueban contra H2 real.
+
+El pipeline ejecuta pruebas con push/PR. Publicar imágenes y desplegar AWS requiere ejecución manual desde main con `deploy_cloud=true`, además de la configuración del entorno `production`. No se ha ejecutado publicación ni despliegue remoto.
 
 ## Estructura
 

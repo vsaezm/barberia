@@ -9,3 +9,12 @@ target/
 .project
 .classpath
 .DS_Store
+
+.env
+*.pem
+*.key
+.tools/
+*.log
+docs/pauta-extraida.txt
+evidence/
+data/
