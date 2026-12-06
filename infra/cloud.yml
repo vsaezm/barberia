@@ -80,7 +80,9 @@ Resources:
               for record in event["Records"]:
                   try:
                       data = json.loads(record["body"])
-                      if data["tipo"] != "CITA_CREADA" or int(data["citaId"]) <= 0:
+                      if (data["tipo"] != "CITA_CREADA"
+                          or type(data["citaId"]) is not int or data["citaId"] <= 0
+                          or not isinstance(data["eventId"], str) or not data["eventId"].strip()):
                           raise ValueError("evento inválido")
                       try:
                           table.put_item(Item={

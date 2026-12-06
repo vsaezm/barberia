@@ -1,13 +1,14 @@
 # Barbería EFT — Guía de ejecución y evidencias
 
 Base auditada: vsaezm/barberia, main, commit 9a6f6a175015574ab365a15bd112a7082938884c.
-Este paquete es una propuesta de código, no modifica ni publica tu repositorio. Antes de entregar, revisar y validar en equipo. La pauta exige justificaciones y reflexiones personales propias, y declaración de IA. No se ha ejecutado ni facturado infraestructura real.
+La extensión está integrada localmente en el repositorio conservando su historial. Consultar INFORME-EFT.md para resultados reales. Antes de entregar, revisar y validar en equipo. La pauta exige justificaciones y reflexiones personales propias, y declaración de IA. No se ha ejecutado ni contratado infraestructura real.
 
 ## 1. Preparación local (Windows PowerShell)
-Instala JDK 17, Git, Docker Desktop (para construir localmente), Node.js para Newman y AWS CLI v2 para provisionar. Desde raíz:
+Usar JDK 21, Git, Docker Desktop (para construir localmente), Node.js para Newman y AWS CLI v2 para provisionar. En este equipo el JDK está en `C:\Users\vicen\.jdks\temurin-21.0.12`. Desde raíz:
 
 ```powershell
 java -version
+.\scripts\validate-local.ps1
 .\mvnw.cmd clean compile
 .\mvnw.cmd test
 .\mvnw.cmd clean package
@@ -73,8 +74,8 @@ Secrets:
 - GHCR_READ_TOKEN: PAT clásico read:packages si las imágenes son privadas, y GHCR_USER del titular. Para una demo de código público, hacer públicos los paquetes GHCR una vez publicados y omitir PAT. No publicar imágenes con secretos.
 El runner alojado por GitHub debe poder alcanzar SSH 22; usar acceso restringido temporal, túnel privado o runner con IP fija. No abrir Swarm hacia Internet. Si se opta por runner propio, cambiar runs-on en el job deploy y aplicar control de acceso/aislamiento. Recomendación: SSH key-only, root login deshabilitado, y revocar acceso temporal después de la prueba.
 
-El workflow compila ambos Maven, ejecuta JUnit, Newman, archiva JAR y resultados, construye y sube ambas imágenes por SHA y en main despliega CloudFormation, valida cola/tabla/Lambda, actualiza Swarm y ejecuta smoke end-to-end desde manager.
-Si es necesario, ejecutar manualmente Actions > Build, test and cloud deploy > Run workflow > main. No anunciar éxito hasta ver todos los jobs verdes.
+El workflow compila ambos Maven, ejecuta JUnit, Newman, pruebas de Lambda y persistencia tras reinicio, y archiva JAR y resultados. La publicación de imágenes y el despliegue sólo se habilitan mediante workflow_dispatch en main con deploy_cloud=true. Esa ejecución publica ambas imágenes por SHA, despliega CloudFormation, valida cola/tabla/Lambda, actualiza Swarm y ejecuta smoke end-to-end desde manager.
+Sólo con autorización de publicación y gasto, ejecutar Actions > Build, test and cloud deploy > Run workflow > main y habilitar deploy_cloud. No anunciar éxito hasta ver todos los jobs verdes.
 
 ## 5. Despliegue manual opcional (manager)
 En GitHub Actions copiar la referencia de imágenes publicada; obtener outputs de AWS desde entono autorizado. En manager guardar docker-compose.yml y scripts.
@@ -121,4 +122,4 @@ Antes de la entrega probar persistencia tras reiniciar una réplica, creación/a
 No ejecutar eliminación antes de respaldar y contar con autorización. Detener EC2 cuando no se utilice; los discos y algunas IPs pueden seguir cobrando. Después de evaluación y si no se necesitan recursos: terminar instancias, eliminar volúmenes no usados y liberar IPs; borrar stack CloudFormation barberia-eft sólo si se acepta eliminar cola/tabla/función/historial. Revisar factura y recursos de todas las regiones. No garantía de gratuidad.
 
 ## Límites de validación
-Se verificó el árbol completo y contenido original. Se analizaron sintácticamente POM XML, YAML Compose/Actions/CloudFormation, Python Lambda y scripts, y Bash de deploy. Build Maven intentado pero bloqueado por DNS de Maven Central; Docker no disponible. Faltan compilación real, ejecución Postman, construcción Docker, despliegue AWS y grabación, todo ello requiere infraestructura y credenciales del equipo.
+Las compilaciones Maven y las pruebas locales ya se ejecutaron; ver INFORME-EFT.md y evidence/. Docker no está disponible en este equipo. Faltan construcción de imágenes, PostgreSQL real, Swarm manager/worker, publicación/ejecución del pipeline, AWS end-to-end y grabación individual. Las pruebas con mocks no acreditan ejecución cloud.

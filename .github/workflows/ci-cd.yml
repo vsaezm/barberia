@@ -40,6 +40,10 @@ jobs:
           done
           curl -fsS http://localhost:8080/actuator/health
           npx --yes newman@6 run postman/API_Barberia.postman_collection.json --bail --reporters cli,junit --reporter-junit-export postman-results.xml
+      - name: Test serverless handler without cloud access
+        run: python3 scripts/test_lambda.py
+      - name: Verify persistence across JVM restarts
+        run: python3 scripts/test_persistence.py
       - name: Archive test reports and jars
         if: always()
         uses: actions/upload-artifact@v4

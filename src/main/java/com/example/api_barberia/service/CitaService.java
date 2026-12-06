@@ -41,6 +41,10 @@ public class CitaService {
     // aqui revisa los datos, si falta algo devuelve el mensaje de error
     // y si esta todo bien devuelve null
     public String validar(Cita cita) {
+        if ((cita.getNombreCliente() != null && cita.getNombreCliente().length() > 255)
+                || (cita.getServicio() != null && cita.getServicio().length() > 255)) {
+            return "Los campos de texto admiten como maximo 255 caracteres";
+        }
         if (cita.getNombreCliente() == null || cita.getNombreCliente().isBlank()) {
             return "El nombre del cliente es obligatorio";
         }

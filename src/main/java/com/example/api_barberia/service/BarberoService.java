@@ -36,6 +36,11 @@ public class BarberoService {
     // aqui revisa que los datos esten bien, si algo falta devuelve un mensaje
     // de error, y si todo esta ok devuelve null (se que null raro pero es asi)
     public String validar(Barbero barbero) {
+        if ((barbero.getNombre() != null && barbero.getNombre().length() > 255)
+                || (barbero.getTelefono() != null && barbero.getTelefono().length() > 255)
+                || (barbero.getEspecialidad() != null && barbero.getEspecialidad().length() > 255)) {
+            return "Los campos de texto admiten como maximo 255 caracteres";
+        }
         if (barbero.getNombre() == null || barbero.getNombre().isBlank()) {
             return "El nombre es obligatorio";
         }
