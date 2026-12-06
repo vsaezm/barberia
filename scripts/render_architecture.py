@@ -51,7 +51,7 @@ box("api-manager", 140, 270, 420, 80, ["API Barbería · Java 17", "Spring Boot 
 box("pg", 140, 420, 420, 85, ["PostgreSQL 16", "Volumen local fijado al manager"], "#e2e8f0", 20)
 box("api-worker", 840, 270, 420, 80, ["API Barbería · Java 17", "Réplicas distribuidas por nodo"], "#dcfce7", 20)
 box("notif", 840, 420, 420, 85, ["Notificaciones · Java 17", "Lecturas JPA · fixture sin AWS"], "#dcfce7", 20)
-edge("e-api", "api-worker", "pg", 840, 310, 560, 420, "JDBC / overlay", 705, 350)
+edge("e-api", "api-worker", "pg", 840, 310, 560, 420, "JDBC / overlay", 705, 330)
 edge("e-jpa", "api-manager", "pg", 350, 350, 350, 420, "JDBC / JPA", 440, 390)
 edge("e-notif", "notif", "pg", 840, 462, 560, 462, "JDBC entre nodos", 700, 445)
 box("overlay", 80, 605, 1240, 65, ["Overlay cifrada · VIP / HTTP · secreto Swarm · escala API: 1 → 2 → 3 → 2"], "#dbeafe", 22)

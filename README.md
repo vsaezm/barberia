@@ -4,6 +4,8 @@ API REST para una barbería, hecha en Java 17 con Spring Boot 3. Se compila loca
 
 La extensión EFT agrega un servicio de notificaciones, outbox transaccional, infraestructura AWS y despliegue Docker Swarm. Resultados reales y revisión de los 20 indicadores: [informe EFT](docs/INFORME-EFT.md). Instrucciones cloud: [guía](docs/GUIA-EJECUCION.md).
 
+Validación Docker/PostgreSQL: [Fase 08](docs/FASE-08.md). Swarm local manager/worker y preparación AWS: [Fase 09](docs/FASE-09.md). No se ha desplegado ni publicado en la nube.
+
 La base de datos es H2 en memoria, así que no hay que instalar nada: los datos viven mientras la API está encendida y se borran al apagarla.
 
 ## Cómo levantarla
@@ -54,7 +56,7 @@ Al borrar un barbero se borran sus citas también. Hay 22 pruebas en la colecci�
 
 La consola de H2 está en http://localhost:8080/h2-console. El JDBC URL es `jdbc:h2:mem:barberia_db`, el usuario `sa` y la contraseña queda vacía. Los datos de ejemplo los carga `data.sql` al arrancar.
 
-Para conservar datos entre reinicios en una demo local, ejecutar `java -jar target/api_barberia-0.0.1-SNAPSHOT.jar --spring.profiles.active=persistent`. Este perfil usa `data/barberia`, escritura síncrona y comienza sin datos de ejemplo. En cloud se usa PostgreSQL con Flyway; la ejecución real de ese perfil sigue pendiente.
+Para conservar datos entre reinicios en una demo local, ejecutar `java -jar target/api_barberia-0.0.1-SNAPSHOT.jar --spring.profiles.active=persistent`. Este perfil usa `data/barberia`, escritura síncrona y comienza sin datos de ejemplo. PostgreSQL y Flyway ya se validaron en Docker/Swarm local; la integración con AWS del perfil cloud sigue pendiente.
 
 ## Notificaciones y despliegue
 

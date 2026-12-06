@@ -1,0 +1,3 @@
+ID                            HOSTNAME      STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+mtkw0qbozqq709i7kw56jd6fr *   eft-manager   Ready     Active         Leader           29.10.1
+kuhbxzfubxx3noamnnv4a41xw     eft-worker    Ready     Active                          29.10.1

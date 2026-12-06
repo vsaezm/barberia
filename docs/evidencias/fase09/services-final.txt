@@ -1,0 +1,4 @@
+ID             NAME                   MODE         REPLICAS   IMAGE                                       PORTS
+sfp1k8q0cpne   eft09_api              replicated   2/2        barberia-eft-phase08-api:local              
+r4q20vefwupq   eft09_db               replicated   1/1        postgres:16-alpine                          
+rl5zt26a5nea   eft09_notificaciones   replicated   1/1        barberia-eft-phase08-notificaciones:local   

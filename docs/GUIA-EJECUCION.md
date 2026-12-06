@@ -1,10 +1,12 @@
 # Barbería EFT — Guía de ejecución y evidencias
 
+Actualización: [Fase 08](FASE-08.md) documenta Docker/PostgreSQL aprobados y [Fase 09](FASE-09.md) el Swarm local validado y AWS preparado. La alternativa Ubuntu manual de esta guía se conserva; `infra/compute.yml` usa Amazon Linux 2023 y usuario `ec2-user`.
+
 Base auditada: vsaezm/barberia, main, commit 9a6f6a175015574ab365a15bd112a7082938884c.
 La extensión está integrada localmente en el repositorio conservando su historial. Consultar INFORME-EFT.md para resultados reales. Antes de entregar, revisar y validar en equipo. La pauta exige justificaciones y reflexiones personales propias, y declaración de IA. No se ha ejecutado ni contratado infraestructura real.
 
 ## 1. Preparación local (Windows PowerShell)
-Usar JDK 21, Git, Docker Desktop (para construir localmente), Node.js para Newman y AWS CLI v2 para provisionar. En este equipo el JDK está en `C:\Users\vicen\.jdks\temurin-21.0.12`. Desde raíz:
+Usar JDK 17 o 21, con objetivo Java 17; Git, Docker Desktop, Node.js para Newman y AWS CLI v2 sólo para tareas cloud autorizadas. En este equipo el JDK está en `C:\Users\vicen\.jdks\temurin-21.0.12`. Desde raíz:
 
 ```powershell
 java -version
@@ -61,7 +63,7 @@ En el manager:
 ```bash
 docker node ls
 docker node update --label-add barberia-db=true "$(docker node ls --filter role=manager -q)"
-openssl rand -hex 32 | docker secret create db_password -
+openssl rand -hex 32 | docker secret create barberia-eft-db-password -
 ```
 El secreto se crea una sola vez. El volumen PostgreSQL es local al manager etiquetado: no constituye HA de base de datos; realizar backup antes de retirar nodos.
 
@@ -122,4 +124,4 @@ Antes de la entrega probar persistencia tras reiniciar una réplica, creación/a
 No ejecutar eliminación antes de respaldar y contar con autorización. Detener EC2 cuando no se utilice; los discos y algunas IPs pueden seguir cobrando. Después de evaluación y si no se necesitan recursos: terminar instancias, eliminar volúmenes no usados y liberar IPs; borrar stack CloudFormation barberia-eft sólo si se acepta eliminar cola/tabla/función/historial. Revisar factura y recursos de todas las regiones. No garantía de gratuidad.
 
 ## Límites de validación
-Las compilaciones Maven y las pruebas locales ya se ejecutaron; ver INFORME-EFT.md y evidence/. Docker no está disponible en este equipo. Faltan construcción de imágenes, PostgreSQL real, Swarm manager/worker, publicación/ejecución del pipeline, AWS end-to-end y grabación individual. Las pruebas con mocks no acreditan ejecución cloud.
+Las compilaciones, imágenes Docker, PostgreSQL real y Swarm local manager/worker ya se validaron; ver INFORME-EFT.md y las evidencias de Fases 08/09. Siguen pendientes publicación/ejecución del pipeline, EC2 y AWS end-to-end, y grabación individual. Las pruebas con mocks o fixtures no acreditan ejecución cloud. La tabla DynamoDB ahora tiene protección y retención: eliminar el stack no elimina automáticamente esa tabla; compute conserva los discos. Revisar recursos retenidos y costes antes de cualquier cierre autorizado.

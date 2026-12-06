@@ -1,0 +1,30 @@
+[
+    {
+        "node":  "manager",
+        "name":  "/eft09_api.1.93je11hzcxy5lof803ivo9irz",
+        "id":  "e3b2d8b86c2b8481f91aba75ce7b6af1c1bfd9c0df0ad3be7b50867a27784f85",
+        "health":  "healthy",
+        "image":  "barberia-eft-phase08-api:local"
+    },
+    {
+        "node":  "manager",
+        "name":  "/eft09_db.1.i7mnd4r8tqg1ddyw3flky4rf3",
+        "id":  "bb029be84d1b95d6c21aa4dd723ab0bbeec34abeecab650218bc66c04ff30fd0",
+        "health":  "healthy",
+        "image":  "postgres:16-alpine"
+    },
+    {
+        "node":  "worker",
+        "name":  "/eft09_api.2.1c5gdg4pb72tomd8d5iwgpfwi",
+        "id":  "2787fa6a7c88449c71b20560c7e01081d27ca9a9db3619e9e1995264d5205ed6",
+        "health":  "healthy",
+        "image":  "barberia-eft-phase08-api:local"
+    },
+    {
+        "node":  "worker",
+        "name":  "/eft09_notificaciones.1.q7csk8q35blnr8rat9mwmleoh",
+        "id":  "e76920798029c40c5222975d98fad85169b5a77d47ae4eaafb8ed36b9b877031",
+        "health":  "healthy",
+        "image":  "barberia-eft-phase08-notificaciones:local"
+    }
+]

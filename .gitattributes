@@ -3,3 +3,5 @@ mvnw text eol=lf
 *.sh text eol=lf
 *.cmd text eol=crlf
 *.bat text eol=crlf
+# Preservar bytes de evidencias: los SHA-256 deben coincidir en Windows y Linux.
+docs/evidencias/** -text -whitespace

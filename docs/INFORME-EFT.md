@@ -1,10 +1,24 @@
-# Informe técnico EFT JVY0101 — Fase 08 completada
+# Informe técnico EFT JVY0101 — Fases 08 y 09
 
-Actualizado el **6 de diciembre de 2026**, America/Santiago. La ejecución Docker finalizó aproximadamente a las **02:40**. Estado: **PASS**, con **18 comprobaciones de integración aprobadas**.
+Actualizado el **6 de diciembre de 2026**, America/Santiago. La Fase 08 finalizó con **18 comprobaciones de integración aprobadas**; su cierre verificado está en el commit `0dd1f75`. La Fase 09 añade validación de Swarm local y preparación AWS, descritas a continuación.
 
 La extensión Barberia-EFT sigue integrada en el repositorio original. Se conserva el commit `9a6f6a175015574ab365a15bd112a7082938884c`, sin reescribir historia. No se publicaron commits ni imágenes, no se contrataron recursos cloud y no se eliminaron recursos de otros proyectos.
 
-## Resultado de la Fase 08
+## Fase 09: avance y bloqueo externo
+
+Se creó un clúster Swarm local con manager y worker en motores Docker-in-Docker aislados. PostgreSQL corre en manager y notificaciones en worker; las peticiones por VIP/overlay, CRUD y persistencia entre nodos fueron comprobadas. Se reutilizaron las imágenes de Fase 08 sin recompilar ni repetir sus pruebas.
+
+Se verificó escalado manual de API a 1, 2 y 3 réplicas con 20, 40 y 60 peticiones, respectivamente, sin errores HTTP. Las muestras de latencia y CPU/memoria se guardan en `evidence/phase09/`; una ejecución por escenario no constituye prueba estadística de mejora de rendimiento. Los dos nodos comparten una máquina física, por lo que esta evidencia no acredita alta disponibilidad entre equipos.
+
+El cierre de Fase 09 local registra **16 comprobaciones aprobadas** y cuatro tareas saludables: API 2/2, PostgreSQL 1/1 y notificaciones 1/1. Se corrigió un error del parser del script al recibir HTTP 204 sin cuerpo; la eliminación HTTP había terminado correctamente. Se reanudaron sólo la limpieza y las evidencias finales, sin repetir las cargas aprobadas. [Resultado final](evidencias/fase09/result.json), [nodos](evidencias/fase09/nodes-final.txt), [servicios](evidencias/fase09/services-final.txt) y [salud](evidencias/fase09/health.json).
+
+AWS queda preparado, **no desplegado**: plantilla core para SQS/DLQ, Lambda, DynamoDB e IAM; nueva plantilla compute para dos EC2, security group, IMDSv2 y discos cifrados. `cfn-lint 1.61.0` y `docker stack config` pasan. Se añadió validación estática a CI, un bootstrap Swarm sin exposición del token, secreto con nombre propio y ejemplos de parámetros/confianza OIDC. No se ejecutaron llamadas a AWS ni GitHub Actions.
+
+Bloqueo real para continuar a cloud: autorización de gasto y publicación de imágenes, cuenta/región, VPC y subredes, key pair, IP administrativa /32, presupuesto y rol de despliegue/OIDC. No se inventaron esos valores. Procedimiento y límites: [Fase 09](FASE-09.md).
+
+El [diagrama draw.io](arquitectura.drawio) ahora tiene dos páginas: AWS preparado y Swarm local. Se generó y revisó visualmente una [imagen local](arquitectura-local.png), con su [SVG](arquitectura-local.svg).
+
+## Resultado de la Fase 08 (evidencia conservada)
 
 | Requisito | Resultado real | Evidencia |
 |---|---|---|
@@ -24,7 +38,7 @@ Docker Desktop **4.101.0**, Docker Engine **29.10.1**, contexto `desktop-linux`.
 
 ## Evidencias y trazabilidad
 
-Los extractos verificables están versionados en `docs/evidencias/fase08/`. El [manifiesto](evidencias/fase08/manifest.json) registra el commit de código probado, fecha UTC y SHA-256 de cada evidencia. Los logs completos permanecen localmente en `evidence/phase08/`, fuera de Git. Las versiones anteriores del informe permanecen en el historial.
+Los extractos verificables están versionados en `docs/evidencias/fase08/` y `docs/evidencias/fase09/`. Los manifiestos registran el commit de código y SHA-256 de cada evidencia; `.gitattributes` conserva sus bytes sin conversión de fin de línea. Los logs completos permanecen localmente en `evidence/`, fuera de Git. Las versiones anteriores del informe permanecen en el historial.
 
 | Imagen local | Identificador Docker observado |
 |---|---|
@@ -57,8 +71,8 @@ Fuente: pauta `EFT_JVY0101_Estudiante.pdf` de Descargas. “Validado” indica a
 
 | IE | Peso | Requisito | Estado técnico actual | Pendiente |
 |---|---|---|---|---|
-| 1 | 6% | Diagrama general | Revisado estáticamente: draw.io identifica microservicios y componentes | Revisión visual/exportación y entrega académica |
-| 2 | 4% | Flujos e integración cloud | Diagramados JDBC/JPA, SQS, Lambda, DynamoDB, OIDC y despliegue | Contrastar con topología cloud realmente desplegada |
+| 1 | 6% | Diagrama general | Actualizado draw.io en dos páginas; diagrama local exportado SVG/PNG y revisado visualmente | Entrega académica; revisión de topología AWS efectiva |
+| 2 | 4% | Flujos e integración cloud | Overlay/JDBC entre nodos probados localmente; flujos AWS identificados como preparados | Contrastar flujos cloud tras despliegue |
 | 3 | 4% | Capas y Spring Boot | Validado: capas, inyección, contextos, dos servicios arrancados | Explicación del diseño por estudiantes |
 | 4 | 8% | REST funcional | Validado en contenedores: CRUD, consultas, errores y lecturas | Consulta DynamoDB real y demostración individual |
 | 5 | 5% | Pruebas de peticiones y errores | Validado: 18 comprobaciones Docker/PostgreSQL y 14 JUnit actuales; Postman histórico | Mostrar evidencias; completar escenario AWS |
@@ -66,14 +80,14 @@ Fuente: pauta `EFT_JVY0101_Estudiante.pdf` de Descargas. “Validado” indica a
 | 7 | 6% | CRUD persistente | **Validado tras reinicio de PostgreSQL y recreación de microservicios** | Demostración individual |
 | 8 | 3% | JPA y relaciones | **Validado en PostgreSQL**: relación, claves, cascada y tablas de lecturas | Explicación del modelo |
 | 9 | 3% | Maven y artefactos | Validado: JAR compilados con JDK 21/objetivo 17 y ejecutados en JRE 17 | Mostrar comandos en video |
-| 10 | 3% | Git, ramas y commits | Historial original y ramas preservados; commits descriptivos de ambas fases | Publicación remota permanece sin autorización |
+| 10 | 3% | Git, ramas y commits | Historial original, ramas y commits descriptivos; evidencias Fase 08 verificadas y versionadas | Publicación remota permanece sin autorización |
 | 11 | 3% | Dockerfile e imágenes | **Validado: dos imágenes construidas, usuario no root, healthchecks y ejecución real** | Presentar construcción y decisiones propias |
-| 12 | 3% | Compose/Swarm | Compose local funcional con tres servicios, red, volumen y secreto; stack Swarm existente | **No se ejecutó Swarm**; falta validar ese despliegue |
-| 13 | 6% | Pipeline CI/CD cloud | Workflow preparado y publicación/despliegue bajo activación manual | Ejecutarlo remotamente con autorización |
-| 14 | 3% | Configuración cloud en pipeline | CloudFormation y verificaciones declaradas | Ejecución AWS y preparación EC2/red/IAM |
+| 12 | 3% | Compose/Swarm | **Stack Swarm local de tres servicios funcional**, overlay cifrada, volumen y secreto propios | Demostración individual y despliegue AWS |
+| 13 | 6% | Pipeline CI/CD cloud | Workflow preparado, validación IaC añadida, despliegue manual protegido | OIDC/permisos/runner y ejecución remota autorizada |
+| 14 | 3% | Configuración cloud en pipeline | Core serverless y compute EC2/red/IAM preparados; cfn-lint sin errores; core automatizado en workflow | Validación/ejecución AWS y aprovisionamiento compute inicial |
 | 15 | 5% | Pipeline exitoso en nube | Pendiente; Docker local no equivale a cloud | Autorizar/configurar y ejecutar despliegue remoto |
-| 16 | 6% | Swarm manager/worker | Pendiente; esta fase usa Docker Compose local | Clúster multinodo y servicios distribuidos |
-| 17 | 3% | Escalabilidad bajo carga | Scripts y carga H2 histórica disponibles | Medir 1/2/3 réplicas en Swarm; no se repitió carga innecesaria |
+| 16 | 6% | Swarm manager/worker | **Manager y worker locales activos**, servicios distribuidos y comunicación entre nodos comprobada | EC2 real y disponibilidad entre máquinas físicas |
+| 17 | 3% | Escalabilidad bajo carga | **1/2/3 réplicas probadas**, 120 peticiones sin error; latencias y muestras de recursos registradas | Repeticiones estadísticas/cloud; demostrar en video |
 | 18 | 10% | FaaS y colas | Outbox probado con PostgreSQL; pruebas Lambda previas correctas con mocks | SQS/Lambda/DynamoDB/DLQ reales; fixture local no los acredita |
 | 19 | 8% | Video estructurado | Pendiente | Video individual de 5–15 minutos, voz y explicación propias |
 | 20 | 5% | Audio claro | Pendiente | Grabación y revisión de volumen/ruido |
@@ -82,13 +96,13 @@ IE18 reúne FaaS y cola en un único indicador del 10%. No corresponde atribuir 
 
 ## Estado final y límites
 
-La **Fase 08 está completada en su alcance local Docker/PostgreSQL**. Quedan activos y saludables:
+La **Fase 08 está completada en su alcance local Docker/PostgreSQL**. Sus contenedores se encontraron detenidos al comenzar Fase 09 y no se modificaron. Sus endpoints de referencia, cuando se arranque ese entorno, son:
 
 - API: `http://127.0.0.1:18080/actuator/health`.
 - Notificaciones: `http://127.0.0.1:18081/actuator/health`.
 - PostgreSQL: red interna del proyecto, volumen `barberia-eft-phase08_pgdata`.
 
-Las notificaciones consultadas localmente proceden de una fixture; sólo las lecturas y el outbox se persisten realmente en PostgreSQL. No se validaron entrega SQS, ejecución Lambda, IAM, disponibilidad cloud, clúster Swarm o escalabilidad distribuida. Nada de esto impide dar por terminada la fase local solicitada, pero sí permanece pendiente en la EFT completa.
+Las notificaciones locales proceden de una fixture; las lecturas y el outbox se persisten realmente en PostgreSQL. Swarm y su escalado ya se comprobaron en el laboratorio local de Fase 09. Siguen pendientes entrega SQS, ejecución Lambda, IAM efectivo y disponibilidad cloud. La EFT completa también requiere video y reflexión individual.
 
 Instrucciones para inspeccionar o reproducir: [Fase 08](FASE-08.md). No borrar `.local/phase08/db_password` mientras se conserve el volumen. No se guardaron credenciales en Git.
 

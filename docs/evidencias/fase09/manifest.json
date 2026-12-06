@@ -1,0 +1,80 @@
+{
+    "phase":  "09",
+    "capturedAtUtc":  "2026-12-06T20:01:02.7888732Z",
+    "sourceCommit":  "5b1a74fefd663f0f3a55fe302cd37832cd626309",
+    "result":  "PASS_LOCAL_AWS_NOT_DEPLOYED",
+    "integrationChecks":  16,
+    "requests":  120,
+    "requestErrors":  0,
+    "imagesReusedFromPhase":  "08",
+    "files":  [
+                  {
+                      "file":  "health.json",
+                      "sha256":  "19D8591E3F140A87723217E7CCC09B4B2F2ECB4045361F8D666F03A02B092B0F"
+                  },
+                  {
+                      "file":  "nodes-final.txt",
+                      "sha256":  "AFBDDD731AB5ADCE37614037EE3B5704CA90F16A1C723F05024AE4A91C1BC01B"
+                  },
+                  {
+                      "file":  "overlay-options.json",
+                      "sha256":  "FBE0493D989751EFA1EE1128A678E1E62276E44F59F6CE7AC80520B7417AD694"
+                  },
+                  {
+                      "file":  "phase08-preserved.txt",
+                      "sha256":  "F913AE7DD585E647FB0A4228B166612EC2C815B9670B9A12F303267C4EB050FE"
+                  },
+                  {
+                      "file":  "result.json",
+                      "sha256":  "B0DFA3C80A5BD3712FBD3E70752FBC36B64B95B85E109B80CE68EB67BB519049"
+                  },
+                  {
+                      "file":  "services-final.txt",
+                      "sha256":  "F1EAF8A638F1D4236A521F87A3D0F49894CD54FF97A115F45A36BC115094AEA6"
+                  },
+                  {
+                      "file":  "static-validation.json",
+                      "sha256":  "D045031F4AF3A9914D1F980AD8986EAA2C9FAD7722494760A2C136328D68C7E6"
+                  },
+                  {
+                      "file":  "stats-1-manager.jsonl",
+                      "sha256":  "B89CE38599473BE9FFC8D03692B2E9BE15B1833CFF9FB651BDCDA91E42BBA24E"
+                  },
+                  {
+                      "file":  "stats-1-worker.jsonl",
+                      "sha256":  "663E7EFF7800B819F2B250CF395CE5CA60BB82FECE6EC661D38DEC6432DE5F6F"
+                  },
+                  {
+                      "file":  "stats-2-manager.jsonl",
+                      "sha256":  "8437ACEE288B8F7FC598F52F7A73099E2B571767761801C165F0D5481079F130"
+                  },
+                  {
+                      "file":  "stats-2-worker.jsonl",
+                      "sha256":  "1FFE4D35ABE66C3EE940B5A35A17E365DAB657016B0E0783792A4B5EFAD801CD"
+                  },
+                  {
+                      "file":  "stats-3-manager.jsonl",
+                      "sha256":  "D5028986066F753365B6B7B2D78ADFB31A0C6BE0CE80275094A18F06DFEF5BB3"
+                  },
+                  {
+                      "file":  "stats-3-worker.jsonl",
+                      "sha256":  "739714573BC5C3CBFDE98B849270FD19B1DD0011C5D180565669EA36599539BC"
+                  },
+                  {
+                      "file":  "tasks-api-1.txt",
+                      "sha256":  "0DC87969EB41FF92CBF6D3EFCA45A2E57F92AD475AB0E5632C2EDFF4AA583173"
+                  },
+                  {
+                      "file":  "tasks-api-2.txt",
+                      "sha256":  "EE12E34F0B7A63EEEACECCAB3815D339C6A72B2DE9A7BD41FE2109234ABFDFDF"
+                  },
+                  {
+                      "file":  "tasks-api-3.txt",
+                      "sha256":  "B395AC8276CAB513FACAEF05536F0CE74A7283B17FEB9573C7B967B33DE3A809"
+                  },
+                  {
+                      "file":  "tasks-final.txt",
+                      "sha256":  "D2769B20B521565B87C03915B1688F1D76DB00423745596D9C426B3012667FB8"
+                  }
+              ]
+}
