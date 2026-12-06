@@ -18,3 +18,5 @@ target/
 docs/pauta-extraida.txt
 evidence/
 data/
+.local/
+__pycache__/

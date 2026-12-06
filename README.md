@@ -1,6 +1,6 @@
 # api_barberia
 
-API REST para una barbería, hecha en Java 21 con Spring Boot 3. Guarda barberos y sus citas, y permite crearlos, modificarlos, buscarlos y borrarlos.
+API REST para una barbería, hecha en Java 17 con Spring Boot 3. Se compila localmente con JDK 21 y objetivo `--release 17`; los contenedores ejecutan Java 17. Guarda barberos y sus citas, y permite crearlos, modificarlos, buscarlos y borrarlos.
 
 La extensión EFT agrega un servicio de notificaciones, outbox transaccional, infraestructura AWS y despliegue Docker Swarm. Resultados reales y revisión de los 20 indicadores: [informe EFT](docs/INFORME-EFT.md). Instrucciones cloud: [guía](docs/GUIA-EJECUCION.md).
 
@@ -8,7 +8,7 @@ La base de datos es H2 en memoria, así que no hay que instalar nada: los datos 
 
 ## Cómo levantarla
 
-Necesitas JDK 21. Maven viene incluido en el proyecto. En este equipo:
+Puedes compilar con JDK 17 o 21. Maven viene incluido en el proyecto. En este equipo usamos JDK 21:
 
 ```powershell
 $env:JAVA_HOME='C:\Users\vicen\.jdks\temurin-21.0.12'

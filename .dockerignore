@@ -13,3 +13,5 @@ scripts
 .tools
 evidence
 *.log
+.local
+data
