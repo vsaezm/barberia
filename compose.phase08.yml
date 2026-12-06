@@ -1,0 +1,53 @@
+name: barberia-eft-phase08
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: barberia
+      POSTGRES_USER: barberia
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U barberia -d barberia']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  api:
+    image: barberia-eft-phase08-api:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: docker-local
+      DB_URL: jdbc:postgresql://db:5432/barberia
+      DB_USER: barberia
+    secrets: [db_password]
+    ports: ['127.0.0.1:18080:8080']
+    depends_on:
+      db: {condition: service_healthy}
+  notificaciones:
+    image: barberia-eft-phase08-notificaciones:local
+    build:
+      context: .
+      dockerfile: notificaciones/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: docker-local
+      DB_URL: jdbc:postgresql://db:5432/barberia
+      DB_USER: barberia
+    secrets: [db_password]
+    ports: ['127.0.0.1:18081:8081']
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  pgdata:
+    labels:
+      com.barberia.eft.phase: '08'
+      com.barberia.eft.workspace: ${BARBERIA_EFT_WORKSPACE:?Use scripts/phase08.py}
+networks:
+  default:
+    labels:
+      com.barberia.eft.workspace: ${BARBERIA_EFT_WORKSPACE:?Use scripts/phase08.py}
+secrets:
+  db_password:
+    file: ./.local/phase08/db_password

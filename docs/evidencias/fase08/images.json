@@ -1,0 +1,36 @@
+[
+    {
+        "id":  "sha256:ac069b27bfc4d224e7586f327f98712ba6b1c0c0e017fa5120af80659e04a74c",
+        "tags":  [
+                     "barberia-eft-phase08-api:local"
+                 ],
+        "sizeBytes":  510279926,
+        "runtimeUser":  "10001:10001",
+        "entrypoint":  [
+                           "java",
+                           "-jar",
+                           "/app/app.jar"
+                       ],
+        "healthcheck":  [
+                            "CMD-SHELL",
+                            "curl -fsS http://localhost:8080/actuator/health || exit 1"
+                        ]
+    },
+    {
+        "id":  "sha256:b3d48fdc18980e02d7c842325e24bba4c3f2bb8f12f770025099d696609ba05e",
+        "tags":  [
+                     "barberia-eft-phase08-notificaciones:local"
+                 ],
+        "sizeBytes":  514093448,
+        "runtimeUser":  "10001:10001",
+        "entrypoint":  [
+                           "java",
+                           "-jar",
+                           "/app/app.jar"
+                       ],
+        "healthcheck":  [
+                            "CMD-SHELL",
+                            "curl -fsS http://localhost:8081/actuator/health || exit 1"
+                        ]
+    }
+]

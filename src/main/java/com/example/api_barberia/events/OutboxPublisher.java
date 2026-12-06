@@ -4,7 +4,6 @@ import java.util.UUID;
 import org.springframework.context.annotation.Profile;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.event.EventListener;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -37,12 +36,6 @@ public class OutboxPublisher {
     public OutboxPublisher(JdbcTemplate jdbc, SqsClient sqs,
                            @Value("${barberia.queue-url}") String queue) {
         this.jdbc = jdbc; this.sqs = sqs; this.queue = queue;
-    }
-
-    @EventListener
-    public void registrar(CitaCreada event) {
-        jdbc.update("INSERT INTO outbox(event_id,cita_id) VALUES (?,?)",
-                    UUID.randomUUID(), event.citaId());
     }
 
     record Pendiente(UUID id, long citaId) {}

@@ -1,0 +1,3 @@
+﻿aad30394deb4 barberia-eft-phase08-notificaciones-1 exited
+24fa3a3e7070 barberia-eft-phase08-api-1 exited
+1cb1752afe77 barberia-eft-phase08-db-1 exited

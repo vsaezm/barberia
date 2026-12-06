@@ -1,0 +1,55 @@
+{
+  "phase": "09",
+  "startedAtUtc": "2026-12-06T19:47:02.902035+00:00",
+  "status": "PASS",
+  "checks": [
+    "Nodo manager pertenece al workspace",
+    "Nodo worker pertenece al workspace",
+    "Worker integrado al manager propio",
+    "Imágenes de Fase 08 reutilizadas en ambos nodos",
+    "Stack de tres servicios saludable",
+    "Notificaciones en worker conectado a PostgreSQL en manager",
+    "CRUD a través del VIP overlay",
+    "Lectura desde worker persistida en manager",
+    "Carga con 1 réplicas: 20 respuestas correctas",
+    "Carga con 2 réplicas: 40 respuestas correctas",
+    "Carga con 3 réplicas: 60 respuestas correctas",
+    "Persistencia al escalar tareas",
+    "Borrado de datos propios confirmado tras HTTP 204",
+    "Parser 204 corregido y limpieza de lectura confirmada",
+    "Stack final 2 API, 1 PostgreSQL y 1 notificaciones",
+    "Modo Swarm del motor principal sin cambios"
+  ],
+  "loads": [
+    {
+      "replicas": 1,
+      "concurrency": 2,
+      "requests": 20,
+      "errors": 0,
+      "p50_ms": 7.762,
+      "p95_ms": 28.083,
+      "measurement": "curl time_total via VIP; excludes Docker CLI overhead; one run"
+    },
+    {
+      "replicas": 2,
+      "concurrency": 4,
+      "requests": 40,
+      "errors": 0,
+      "p50_ms": 11.124,
+      "p95_ms": 31.262,
+      "measurement": "curl time_total via VIP; excludes Docker CLI overhead; one run"
+    },
+    {
+      "replicas": 3,
+      "concurrency": 6,
+      "requests": 60,
+      "errors": 0,
+      "p50_ms": 12.866,
+      "p95_ms": 97.421,
+      "measurement": "curl time_total via VIP; excludes Docker CLI overhead; one run"
+    }
+  ],
+  "resumedAtUtc": "2026-12-06T19:57:51.172677+00:00",
+  "resolvedHarnessIssue": "Parser HTTP 204 sin cuerpo; se retienen las pruebas aprobadas y se completa sólo limpieza/evidencias.",
+  "finishedAtUtc": "2026-12-06T19:57:54.059280+00:00"
+}

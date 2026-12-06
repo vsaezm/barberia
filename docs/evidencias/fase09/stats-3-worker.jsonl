@@ -1,0 +1,2 @@
+{"BlockIO":"0B / 106kB","CPUPerc":"0.15%","Container":"2787fa6a7c88449c71b20560c7e01081d27ca9a9db3619e9e1995264d5205ed6","ID":"2787fa6a7c88","MemPerc":"39.47%","MemUsage":"252.6MiB / 640MiB","Name":"eft09_api.2.1c5gdg4pb72tomd8d5iwgpfwi","NetIO":"69.3kB / 80.2kB","PIDs":"32"}
+{"BlockIO":"0B / 168kB","CPUPerc":"0.12%","Container":"e76920798029c40c5222975d98fad85169b5a77d47ae4eaafb8ed36b9b877031","ID":"e76920798029","MemPerc":"46.42%","MemUsage":"237.7MiB / 512MiB","Name":"eft09_notificaciones.1.q7csk8q35blnr8rat9mwmleoh","NetIO":"27.4kB / 35.8kB","PIDs":"32"}

@@ -16,7 +16,8 @@ public class LecturaService {
     public Lectura marcar(long id) {
         if(id<=0 || notificaciones.buscar(id).isEmpty())
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Notificación inexistente");
-        return repository.findById(id).orElseGet(() -> repository.save(new Lectura(id,Instant.now())));
+        return repository.findById(id).orElseGet(() -> repository.save(
+            new Lectura(id,Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS))));
     }
     public Optional<Lectura> consultar(long id) { return repository.findById(id); }
     public void eliminar(long id) { repository.deleteById(id); }

@@ -1,0 +1,24 @@
+{
+  "phase": "08",
+  "status": "PASS",
+  "checks": [
+    "Motor Docker Linux disponible",
+    "Construcción de ambas imágenes",
+    "Healthchecks Docker y HTTP de ambos servicios",
+    "api ejecutándose en Java 17",
+    "notificaciones ejecutándose en Java 17",
+    "Flyway V1/V2 API y V1 notificaciones aplicadas",
+    "CRUD barbero: creación/consulta/actualización",
+    "CRUD cita y relación JPA",
+    "Outbox guardado en PostgreSQL con la cita",
+    "Entradas inválidas no crean filas ni eventos",
+    "Notificación identificada como fixture, sin AWS",
+    "Lectura idempotente en PostgreSQL",
+    "Lectura almacenada en esquema propio",
+    "Cita y barbero sobreviven al reinicio/recreación",
+    "Lectura sobrevive al reinicio/recreación",
+    "Outbox sobrevive al reinicio",
+    "Flyway valida sin repetir migraciones ni cambiar checksums",
+    "DELETE de cita, cascada de barbero y DELETE de lectura verificados"
+  ]
+}

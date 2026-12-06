@@ -6,7 +6,7 @@ COPY notificaciones/pom.xml pom.xml
 RUN chmod +x mvnw && ./mvnw -B -DskipTests dependency:go-offline
 COPY notificaciones/src src
 RUN ./mvnw -B -DskipTests package
-FROM eclipse-temurin:21-jre-jammy
+FROM eclipse-temurin:17-jre-jammy
 RUN groupadd -r -g 10001 app && useradd -r -u 10001 -g app app && apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build --chown=10001:10001 /src/target/notificaciones-0.0.1-SNAPSHOT.jar app.jar

@@ -1,0 +1,5 @@
+ID                          NAME                     IMAGE                                       NODE          DESIRED STATE   CURRENT STATE            ERROR     PORTS
+93je11hzcxy5lof803ivo9irz   eft09_api.1              barberia-eft-phase08-api:local              eft-manager   Running         Running 9 minutes ago              
+1c5gdg4pb72tomd8d5iwgpfwi   eft09_api.2              barberia-eft-phase08-api:local              eft-worker    Running         Running 7 minutes ago              
+i7mnd4r8tqg1ddyw3flky4rf3   eft09_db.1               postgres:16-alpine                          eft-manager   Running         Running 10 minutes ago             
+q7csk8q35blnr8rat9mwmleoh   eft09_notificaciones.1   barberia-eft-phase08-notificaciones:local   eft-worker    Running         Running 10 minutes ago             

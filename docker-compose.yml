@@ -103,3 +103,4 @@ volumes:
 secrets:
   db_password:
     external: true
+    name: ${DB_SECRET_NAME:-barberia-eft-db-password}

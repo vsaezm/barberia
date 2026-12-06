@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1400" height="900" fill="#f8fafc"/>
+<rect x="30" y="15" width="1340" height="65" rx="14" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="700.0" y="56.833333333333336" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#0f172a">Barbería EFT · Fase 09 · Swarm local</text>
+<rect x="30" y="100" width="1340" height="610" rx="14" fill="#eef2ff" stroke="#94a3b8"/>
+<text x="700.0" y="132" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#0f172a">Docker Desktop · motores DinD propios · sin puertos publicados</text>
+<rect x="80" y="180" width="540" height="380" rx="14" fill="#ffffff" stroke="#94a3b8"/>
+<text x="350.0" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#0f172a">eft-manager · nodo manager</text>
+<rect x="780" y="180" width="540" height="380" rx="14" fill="#ffffff" stroke="#94a3b8"/>
+<text x="1050.0" y="212" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#0f172a">eft-worker · nodo worker</text>
+<rect x="140" y="270" width="420" height="80" rx="14" fill="#dcfce7" stroke="#94a3b8"/>
+<text x="350.0" y="302.6666666666667" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#0f172a">API Barbería · Java 17</text>
+<text x="350.0" y="330.6666666666667" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#0f172a">Spring Boot · outbox transaccional</text>
+<rect x="140" y="420" width="420" height="85" rx="14" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="350.0" y="455.1666666666667" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#0f172a">PostgreSQL 16</text>
+<text x="350.0" y="483.1666666666667" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#0f172a">Volumen local fijado al manager</text>
+<rect x="840" y="270" width="420" height="80" rx="14" fill="#dcfce7" stroke="#94a3b8"/>
+<text x="1050.0" y="302.6666666666667" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#0f172a">API Barbería · Java 17</text>
+<text x="1050.0" y="330.6666666666667" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#0f172a">Réplicas distribuidas por nodo</text>
+<rect x="840" y="420" width="420" height="85" rx="14" fill="#dcfce7" stroke="#94a3b8"/>
+<text x="1050.0" y="455.1666666666667" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#0f172a">Notificaciones · Java 17</text>
+<text x="1050.0" y="483.1666666666667" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#0f172a">Lecturas JPA · fixture sin AWS</text>
+<path d="M840 310 L560 420" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="705" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#334155">JDBC / overlay</text>
+<path d="M350 350 L350 420" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="440" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#334155">JDBC / JPA</text>
+<path d="M840 462 L560 462" stroke="#334155" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<text x="700" y="445" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#334155">JDBC entre nodos</text>
+<rect x="80" y="605" width="1240" height="65" rx="14" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="700.0" y="644.8333333333334" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#0f172a">Overlay cifrada · VIP / HTTP · secreto Swarm · escala API: 1 → 2 → 3 → 2</text>
+<rect x="30" y="745" width="1340" height="125" rx="14" fill="#fef3c7" stroke="#94a3b8"/>
+<text x="700.0" y="786.8333333333334" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#0f172a">Validación local: stack, comunicación entre nodos, CRUD, carga y persistencia al escalar.</text>
+<text x="700.0" y="813.8333333333334" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#0f172a">Ambos nodos comparten el mismo equipo físico: no acredita alta disponibilidad entre máquinas.</text>
+<text x="700.0" y="840.8333333333334" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#0f172a">AWS preparado en otra página del draw.io; EC2 / SQS / Lambda / DynamoDB aún no desplegados.</text>
+</svg>

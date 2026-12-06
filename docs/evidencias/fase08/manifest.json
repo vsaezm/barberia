@@ -1,0 +1,54 @@
+{
+    "phase":  "08",
+    "capturedAtUtc":  "2026-12-06T05:41:15.1946796Z",
+    "sourceCommit":  "dd08c1afa20d8d560f2b4a38c8f06b34be7c9cb0",
+    "result":  "PASS",
+    "integrationChecks":  18,
+    "javaTests":  14,
+    "dockerProject":  "barberia-eft-phase08",
+    "postgres":  "16.16",
+    "runtimeJava":  "17.0.21.1+2",
+    "localCompiler":  "21.0.12+8",
+    "files":  [
+                  {
+                      "file":  "api-java.txt",
+                      "sha256":  "652D84B790C95EC722CC79862FCA417C41CDBDC545ECA1373274A8D51F08AE88"
+                  },
+                  {
+                      "file":  "containers.json",
+                      "sha256":  "A8FED4D7591B10BAE65E31697394912F8DF5D6DE681663442E037C7EF96E0BE8"
+                  },
+                  {
+                      "file":  "docker-version.txt",
+                      "sha256":  "B71946CB9DD5F60FF9FD54076BCFB13F9DF72EDC3D9C495334DBC6417AE67201"
+                  },
+                  {
+                      "file":  "flyway-after.txt",
+                      "sha256":  "6081E863342EEF300A82C5586F43E8A4455DF5A5A431C66624007FEB7505B16C"
+                  },
+                  {
+                      "file":  "flyway-before.txt",
+                      "sha256":  "6081E863342EEF300A82C5586F43E8A4455DF5A5A431C66624007FEB7505B16C"
+                  },
+                  {
+                      "file":  "images.json",
+                      "sha256":  "1F2A47093E223DA40C946B8586AA2E78824165CE831B749DB2A6DFE85288C947"
+                  },
+                  {
+                      "file":  "junit-summary.json",
+                      "sha256":  "7BB9C8DF4D8193860F59AAB9ABD8700468CDA67930BC0426A64DE977A90D755A"
+                  },
+                  {
+                      "file":  "migrations-startup.txt",
+                      "sha256":  "429316D31241BD7A7CC7DF3D9050763DA5256B5C3345EF9C06ABE386956D3252"
+                  },
+                  {
+                      "file":  "notificaciones-java.txt",
+                      "sha256":  "652D84B790C95EC722CC79862FCA417C41CDBDC545ECA1373274A8D51F08AE88"
+                  },
+                  {
+                      "file":  "result.json",
+                      "sha256":  "A67BD9E88FDBE678DCE8F9C5AF5BF3DBFB7F77E2538ED490D5EE04CA34EAF67A"
+                  }
+              ]
+}

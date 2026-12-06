@@ -17,7 +17,7 @@
 	<description>API REST de una barberia: barberos y citas</description>
 
 	<properties>
-		<java.version>21</java.version>
+		<java.version>17</java.version>
         <aws.sdk.version>2.30.38</aws.sdk.version>
 	</properties>
 

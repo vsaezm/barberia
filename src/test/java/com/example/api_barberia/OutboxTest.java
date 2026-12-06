@@ -2,6 +2,7 @@ package com.example.api_barberia;
 
 import com.example.api_barberia.events.CitaCreada;
 import com.example.api_barberia.events.OutboxPublisher;
+import com.example.api_barberia.events.OutboxRecorder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -19,6 +20,7 @@ class OutboxTest {
     JdbcTemplate jdbc;
     SqsClient sqs;
     OutboxPublisher publisher;
+    OutboxRecorder recorder;
     TransactionTemplate transaction;
 
     @BeforeEach void setup() {
@@ -28,11 +30,12 @@ class OutboxTest {
         jdbc.execute("CREATE TABLE outbox(event_id UUID PRIMARY KEY,cita_id BIGINT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
         sqs = mock(SqsClient.class);
         publisher = new OutboxPublisher(jdbc,sqs,"https://example.invalid/queue");
+        recorder = new OutboxRecorder(jdbc);
         transaction = new TransactionTemplate(new DataSourceTransactionManager(ds));
     }
 
     @Test void registraYPublicaElEventoAntesDeBorrarlo() {
-        publisher.registrar(new CitaCreada(12L));
+        recorder.registrar(new CitaCreada(12L));
         doAnswer(invocation -> {
             Consumer<SendMessageRequest.Builder> configure = invocation.getArgument(0);
             var request = SendMessageRequest.builder();
@@ -47,7 +50,7 @@ class OutboxTest {
     }
 
     @Test void falloDeSqsConservaEventoParaReintento() {
-        publisher.registrar(new CitaCreada(13L));
+        recorder.registrar(new CitaCreada(13L));
         doThrow(new IllegalStateException("SQS no disponible")).when(sqs).sendMessage(any(Consumer.class));
         assertThrows(IllegalStateException.class, () -> transaction.executeWithoutResult(s -> publisher.enviar()));
         assertEquals(1,cantidad());
@@ -58,7 +61,7 @@ class OutboxTest {
 
     @Test void rollbackNoDejaEventoHuerfano() {
         transaction.executeWithoutResult(s -> {
-            publisher.registrar(new CitaCreada(14L));
+            recorder.registrar(new CitaCreada(14L));
             s.setRollbackOnly();
         });
         assertEquals(0,cantidad());

@@ -1,0 +1,13 @@
+{
+    "cfnLintVersion":  "1.61.0",
+    "templates":  [
+                      "infra/cloud.yml",
+                      "infra/compute.yml"
+                  ],
+    "cfnLintExit":  0,
+    "cloudStackConfigExit":  0,
+    "bashSyntaxExit":  0,
+    "awsOperationsExecuted":  false,
+    "remoteChangesPublished":  false,
+    "hostSwarmState":  "inactive"
+}

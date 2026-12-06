@@ -1,0 +1,10 @@
+api-1             | 2026-12-06T05:40:19.806Z  INFO 1 --- [api_barberia] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.055s)
+api-1             | 2026-12-06T05:40:19.840Z  INFO 1 --- [api_barberia] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2
+api-1             | 2026-12-06T05:40:19.846Z  INFO 1 --- [api_barberia] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+api-1             | 	Database version: 16.16
+notificaciones-1  | 2026-12-06T05:40:19.498Z  INFO 1 --- [notificaciones] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.059s)
+notificaciones-1  | 2026-12-06T05:40:19.529Z  INFO 1 --- [notificaciones] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "notificaciones": 1
+notificaciones-1  | 2026-12-06T05:40:19.534Z  INFO 1 --- [notificaciones] [           main] o.f.core.internal.command.DbMigrate      : Schema "notificaciones" is up to date. No migration necessary.
+api-1             | 2026-12-06T05:40:23.733Z  INFO 1 --- [api_barberia] [           main] c.e.api_barberia.ApiBarberiaApplication  : Started ApiBarberiaApplication in 8.069 seconds (process running for 8.769)
+notificaciones-1  | 	Database version: 16.16
+notificaciones-1  | 2026-12-06T05:40:22.584Z  INFO 1 --- [notificaciones] [           main] c.e.n.NotificacionesApplication          : Started NotificacionesApplication in 7.194 seconds (process running for 7.814)
