@@ -3,6 +3,7 @@ package com.example.api_barberia.service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.api_barberia.model.Barbero;
 import com.example.api_barberia.repository.BarberoRepository;
@@ -48,11 +49,13 @@ public class BarberoService {
     }
 
     public Barbero crear(Barbero barbero) {
+        barbero.setCitas(new java.util.ArrayList<>());
         barbero.setId(null); // el id lo pone la base de datos sola, por eso lo dejamos vacio
         return barberoRepository.save(barbero);
     }
 
     // devuelve el barbero ya actualizado, o null si no existia
+    @Transactional
     public Barbero actualizar(Long id, Barbero datosNuevos) {
         Barbero existente = buscarPorId(id);
         if (existente == null) {
@@ -65,6 +68,7 @@ public class BarberoService {
     }
 
     // devuelve true si se pudo borrar, false es porque no existia ese id
+    @Transactional
     public boolean eliminar(Long id) {
         if (!barberoRepository.existsById(id)) {
             return false;

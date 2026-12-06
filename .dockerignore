@@ -1,0 +1,15 @@
+.git
+.github
+**/target
+.idea
+.vscode
+.env
+*.pem
+*.key
+docs
+infra
+postman
+scripts
+.tools
+evidence
+*.log

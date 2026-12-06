@@ -1,0 +1,152 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Barberia EFT - recursos serverless y perfil de nodos
+Resources:
+  DeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+  CitaQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 120
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DeadLetterQueue.Arn
+        maxReceiveCount: 5
+  Notifications:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: eventId
+          AttributeType: S
+        - AttributeName: citaId
+          AttributeType: N
+      KeySchema:
+        - AttributeName: eventId
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: CitaIndex
+          KeySchema:
+            - AttributeName: citaId
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+  LambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: ConsumeAndPersist
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes]
+                Resource: !GetAtt CitaQueue.Arn
+              - Effect: Allow
+                Action: [dynamodb:PutItem]
+                Resource: !GetAtt Notifications.Arn
+  ProcessCita:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.12
+      Handler: index.handler
+      Role: !GetAtt LambdaRole.Arn
+      Timeout: 15
+      MemorySize: 128
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Notifications
+      Code:
+        ZipFile: |
+          import json, os, logging
+          from datetime import datetime, timezone
+          import boto3
+          from botocore.exceptions import ClientError
+          log = logging.getLogger()
+          log.setLevel(logging.INFO)
+          table = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"])
+          def handler(event, context):
+              failures = []
+              for record in event["Records"]:
+                  try:
+                      data = json.loads(record["body"])
+                      if data["tipo"] != "CITA_CREADA" or int(data["citaId"]) <= 0:
+                          raise ValueError("evento inválido")
+                      try:
+                          table.put_item(Item={
+                              "eventId": data["eventId"],
+                              "citaId": int(data["citaId"]),
+                              "estado": "PROCESADA",
+                              "procesadoEn": datetime.now(timezone.utc).isoformat()
+                          }, ConditionExpression="attribute_not_exists(eventId)")
+                      except ClientError as exc:
+                          if exc.response["Error"]["Code"] != "ConditionalCheckFailedException":
+                              raise
+                      log.info("Evento procesado: %s", data["eventId"])
+                  except Exception:
+                      log.exception("Fallo mensaje %s", record["messageId"])
+                      failures.append({"itemIdentifier": record["messageId"]})
+              return {"batchItemFailures": failures}
+  ProcessLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ProcessCita}
+      RetentionInDays: 7
+  Trigger:
+    Type: AWS::Lambda::EventSourceMapping
+    DependsOn: ProcessLogs
+    Properties:
+      EventSourceArn: !GetAtt CitaQueue.Arn
+      FunctionName: !Ref ProcessCita
+      BatchSize: 5
+      Enabled: true
+      FunctionResponseTypes: [ReportBatchItemFailures]
+      ScalingConfig:
+        MaximumConcurrency: 2
+  NodeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ec2.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: ProducerAndReader
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [sqs:SendMessage]
+                Resource: !GetAtt CitaQueue.Arn
+              - Effect: Allow
+                Action: [dynamodb:Query]
+                Resource:
+                  - !GetAtt Notifications.Arn
+                  - !Sub "${Notifications.Arn}/index/CitaIndex"
+  NodeProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref NodeRole]
+Outputs:
+  QueueUrl:
+    Value: !Ref CitaQueue
+  QueueArn:
+    Value: !GetAtt CitaQueue.Arn
+  TableName:
+    Value: !Ref Notifications
+  FunctionName:
+    Value: !Ref ProcessCita
+  InstanceProfile:
+    Value: !Ref NodeProfile

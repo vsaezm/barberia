@@ -1,0 +1,139 @@
+name: Build, test and cloud deploy
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      deploy_cloud:
+        description: 'Publicar imágenes y desplegar AWS (requiere autorización y recursos preparados)'
+        type: boolean
+        default: false
+concurrency:
+  group: barberia-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compile, test and package API and notifications
+        run: |
+          ./mvnw -B clean verify
+          ./mvnw -B -f notificaciones/pom.xml clean verify
+      - name: Run existing Postman collection
+        run: |
+          java -jar target/api_barberia-0.0.1-SNAPSHOT.jar >/tmp/barberia.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:8080/actuator/health && break
+            sleep 2
+          done
+          curl -fsS http://localhost:8080/actuator/health
+          npx --yes newman@6 run postman/API_Barberia.postman_collection.json --bail --reporters cli,junit --reporter-junit-export postman-results.xml
+      - name: Archive test reports and jars
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-and-test-reports
+          path: |
+            target/*.jar
+            target/surefire-reports/
+            notificaciones/target/*.jar
+            notificaciones/target/surefire-reports/
+            postman-results.xml
+  images:
+    needs: build-test
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_cloud && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      api: ${{ steps.push.outputs.api }}
+      notifications: ${{ steps.push.outputs.notifications }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and push immutable images
+        id: push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BASE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          API="$BASE-api:$GITHUB_SHA"
+          NOTIF="$BASE-notificaciones:$GITHUB_SHA"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -t "$API" .
+          docker build -f notificaciones/Dockerfile -t "$NOTIF" .
+          docker push "$API"
+          docker push "$NOTIF"
+          echo "api=$API" >> "$GITHUB_OUTPUT"
+          echo "notifications=$NOTIF" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: images
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      STACK: barberia-eft
+      API_IMAGE: ${{ needs.images.outputs.api }}
+      NOTIFICATION_IMAGE: ${{ needs.images.outputs.notifications }}
+      SSH_HOST: ${{ vars.SWARM_HOST }}
+      SSH_USER: ${{ vars.SWARM_USER }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Create or update cloud resources
+        run: |
+          aws cloudformation validate-template --template-body file://infra/cloud.yml
+          aws cloudformation deploy --stack-name "$STACK" --template-file infra/cloud.yml --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset
+          output() {
+            aws cloudformation describe-stacks --stack-name "$STACK" --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue|[0]" --output text
+          }
+          echo "QUEUE_URL=$(output QueueUrl)" >> "$GITHUB_ENV"
+          echo "TABLE_NAME=$(output TableName)" >> "$GITHUB_ENV"
+          echo "FUNCTION_NAME=$(output FunctionName)" >> "$GITHUB_ENV"
+      - name: Verify managed cloud resources
+        run: |
+          aws sqs get-queue-attributes --queue-url "$QUEUE_URL" --attribute-names QueueArn
+          aws dynamodb describe-table --table-name "$TABLE_NAME" --query Table.TableStatus
+          aws lambda get-function-configuration --function-name "$FUNCTION_NAME" --query State
+          aws lambda list-event-source-mappings --function-name "$FUNCTION_NAME" --query "EventSourceMappings[?State=='Enabled'].UUID" --output text | grep -q .
+      - name: Deploy Swarm over verified SSH
+        env:
+          PRIVATE_KEY: ${{ secrets.SWARM_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SWARM_KNOWN_HOSTS }}
+          GHCR_TOKEN: ${{ secrets.GHCR_READ_TOKEN }}
+          GHCR_USER: ${{ vars.GHCR_USER }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          TARGET="$SSH_USER@$SSH_HOST"
+          ssh "$TARGET" 'mkdir -p ~/barberia-eft'
+          scp docker-compose.yml scripts/deploy.sh scripts/smoke.py "$TARGET:~/barberia-eft/"
+          if [ -n "$GHCR_TOKEN" ]; then
+            printf '%s' "$GHCR_TOKEN" | ssh "$TARGET" "docker login ghcr.io -u '$GHCR_USER' --password-stdin"
+          fi
+          ssh "$TARGET" "cd ~/barberia-eft && API_IMAGE='$API_IMAGE' NOTIFICATION_IMAGE='$NOTIFICATION_IMAGE' AWS_REGION='$AWS_REGION' QUEUE_URL='$QUEUE_URL' TABLE_NAME='$TABLE_NAME' bash deploy.sh"
+          ssh "$TARGET" 'cd ~/barberia-eft && python3 smoke.py'
