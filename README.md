@@ -4,7 +4,7 @@ API REST para una barbería, hecha en Java 17 con Spring Boot 3. Se compila loca
 
 La extensión EFT agrega un servicio de notificaciones, outbox transaccional, infraestructura AWS y despliegue Docker Swarm. Resultados reales y revisión de los 20 indicadores: [informe EFT](docs/INFORME-EFT.md). Instrucciones cloud: [guía](docs/GUIA-EJECUCION.md).
 
-Validación Docker/PostgreSQL: [Fase 08](docs/FASE-08.md). Swarm local manager/worker y preparación AWS: [Fase 09](docs/FASE-09.md). No se ha desplegado ni publicado en la nube.
+Validación Docker/PostgreSQL: [Fase 08](docs/FASE-08.md). Swarm local manager/worker y preparación AWS: [Fase 09](docs/FASE-09.md). El proyecto se publicó en GitHub y ambos microservicios se desplegaron en AWS Academy. Los recursos temporales se retiraron tras la [validación final de CI/CD](docs/CI-CD-ENTREGA.md).
 
 La base de datos es H2 en memoria, así que no hay que instalar nada: los datos viven mientras la API está encendida y se borran al apagarla.
 
@@ -56,13 +56,13 @@ Al borrar un barbero se borran sus citas también. Hay 22 pruebas en la colecci�
 
 La consola de H2 está en http://localhost:8080/h2-console. El JDBC URL es `jdbc:h2:mem:barberia_db`, el usuario `sa` y la contraseña queda vacía. Los datos de ejemplo los carga `data.sql` al arrancar.
 
-Para conservar datos entre reinicios en una demo local, ejecutar `java -jar target/api_barberia-0.0.1-SNAPSHOT.jar --spring.profiles.active=persistent`. Este perfil usa `data/barberia`, escritura síncrona y comienza sin datos de ejemplo. PostgreSQL y Flyway ya se validaron en Docker/Swarm local; la integración con AWS del perfil cloud sigue pendiente.
+Para conservar datos entre reinicios en una demo local, ejecutar `java -jar target/api_barberia-0.0.1-SNAPSHOT.jar --spring.profiles.active=persistent`. Este perfil usa `data/barberia`, escritura síncrona y comienza sin datos de ejemplo. PostgreSQL y Flyway ya se validaron en Docker/Swarm local; el perfil cloud también se validó en AWS Academy con PostgreSQL, SQS, Lambda y DynamoDB.
 
 ## Notificaciones y despliegue
 
 Compilar con `.\mvnw.cmd -B -f notificaciones/pom.xml clean verify`. El JAR está en `notificaciones/target/`; escucha en 8081. La consulta `/api/notificaciones/{citaId}` requiere DynamoDB y credenciales AWS; sus pruebas locales sustituyen ese acceso por un mock. Las lecturas usan JPA y se prueban contra H2 real.
 
-El pipeline ejecuta pruebas con push/PR. Publicar imágenes y desplegar AWS requiere ejecución manual desde main con `deploy_cloud=true`, además de la configuración del entorno `production`. No se ha ejecutado publicación ni despliegue remoto.
+El pipeline ejecuta pruebas con push/PR. El despliegue validado en Academy se inició manualmente desde `main` con `deploy_cloud=true` en el entorno `academy`. Un runner efímero transfirió las imágenes mediante S3 privado y desplegó el stack por SSM. [Ejecución aprobada](https://github.com/vsaezm/barberia/actions/runs/47835983633).
 
 ## Estructura
 

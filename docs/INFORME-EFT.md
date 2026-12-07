@@ -16,7 +16,7 @@ Se corrigieron errores reales de políticas SQS, generación CRLF, comprobacione
 
 **CI/CD aprobado en GitHub Actions:** [CI](https://github.com/vsaezm/barberia/actions/runs/47831877126) y [CI + CD real](https://github.com/vsaezm/barberia/actions/runs/47832012765), commit `79ab951`. El primer intento CD falló al transferir a S3; se reintentó sólo CD con cliente clásico, reutilizando CI aprobado. El despliegue y smoke cloud terminaron correctamente. El runner efímero se retiró y GitHub confirmó cero runners registrados.
 
-Presupuesto inicial: **1,2928 USD con reserva**; reserva conservadora acumulada de las tres sesiones: **3,90 USD**, inferior al máximo autorizado de 5 USD. Facturación definitiva pendiente de consolidación. Véanse [costos](COSTOS-ACADEMY.md), [operación y apagado](FASES-09-11-ACADEMY.md) y [diagrama de arquitectura real](arquitectura-academy.png). Se conserva el historial original `9a6f6a175015574ab365a15bd112a7082938884c`; no se publicó en GitHub ni se modificaron recursos ajenos.
+Presupuesto inicial: **1,2928 USD con reserva**; reserva conservadora acumulada de las tres sesiones: **3,90 USD**, inferior al máximo autorizado de 5 USD. Facturación definitiva pendiente de consolidación. Véanse [costos](COSTOS-ACADEMY.md), [operación y apagado](FASES-09-11-ACADEMY.md) y [diagrama de arquitectura real](arquitectura-academy.png). Se conserva el historial original `9a6f6a175015574ab365a15bd112a7082938884c`. La rama main se publicó mediante push normal en [vsaezm/barberia](https://github.com/vsaezm/barberia).
 
 ## Validación local anterior conservada
 
@@ -87,7 +87,7 @@ Fuente: pauta `EFT_JVY0101_Estudiante.pdf` de Descargas. “Validado” indica a
 | 10 | 3% | Git, ramas y commits | Historial y commits publicados sin force push en vsaezm/barberia | Presentación individual |
 | 11 | 3% | Dockerfile e imágenes | Imágenes verificadas reutilizadas en EC2; SHA-256 de traslado y Java real | Presentación individual |
 | 12 | 3% | Compose/Swarm | Stack real EC2: 3 servicios, secreto, overlay y volumen persistente | Presentación individual |
-| 13 | 6% | Pipeline CI/CD cloud | CI y CD real GitHub Actions aprobados; runner efímero y entorno main | Presentación individual |
+| 13 | 6% | Pipeline CI/CD cloud | CI y CD real GitHub Actions aprobados; runner efímero y entorno academy restringido a main | Presentación individual |
 | 14 | 3% | Configuración cloud en pipeline | Despliegue por perfil Academy/SSM, imágenes por commit, infraestructura validada | Explicación individual |
 | 15 | 5% | Pipeline exitoso en nube | Run 47835983633 success: construcción, traslado privado, Swarm y evento nuevo | Presentación individual |
 | 16 | 6% | Swarm manager/worker | Dos EC2 independientes Ready/Active y servicios comunicados | Explicar límite de una AZ y PG sin réplica |
