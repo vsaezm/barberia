@@ -4,6 +4,7 @@ Every local AWS call uses the explicitly authorized profile/region/account.
 Remote instances use their existing LabInstanceProfile; no access keys are copied.
 """
 import argparse
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -125,7 +126,7 @@ def main():
     elif args.action == 'stop':
         o = outputs('compute')
         result = aws('ec2', 'stop-instances', '--instance-ids', o['ManagerInstanceId'], o['WorkerInstanceId'])
-        save('stop', result)
+        save('stop', {'requestedAtUtc': datetime.now(timezone.utc).isoformat(), 'response': result})
         print(json.dumps(result))
     elif args.action == 'delete':
         assert args.target in ('cloud', 'compute')
@@ -134,6 +135,7 @@ def main():
             bucket = outputs('cloud')['ArtifactBucket']
             aws('s3', 'rm', 's3://' + bucket, '--recursive', '--only-show-errors')
         aws('cloudformation', 'delete-stack', '--stack-name', s['StackId'])
+        save(args.target + '-delete-request', {'requestedAtUtc': datetime.now(timezone.utc).isoformat(), 'stackId': s['StackId']})
         print('Deletion requested only for owned stack ' + s['StackName'])
 
 if __name__ == '__main__':

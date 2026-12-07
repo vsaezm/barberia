@@ -22,7 +22,7 @@ services:
       placement:
         constraints: ["node.labels.barberia-db == true"]
       restart_policy:
-        condition: on-failure
+        condition: any
       resources:
         limits:
           memory: 512M
