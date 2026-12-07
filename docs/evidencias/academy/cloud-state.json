@@ -1,5 +1,5 @@
 {
-  "StackId": "arn:aws:cloudformation:us-east-1:214325065388:stack/barberia-eft-academy-cloud/00b953f0-f1e0-11f1-94a4-0affd6c5ff67",
+  "StackId": "arn:aws:cloudformation:us-east-1:214325065388:stack/barberia-eft-academy-cloud/fee85420-f245-11f1-8c49-12ffda8ced09",
   "StackName": "barberia-eft-academy-cloud",
   "Description": "Barberia EFT - recursos serverless y perfil de nodos",
   "Parameters": [
@@ -12,7 +12,7 @@
       "ParameterValue": "barberia-eft-academy"
     }
   ],
-  "CreationTime": "2026-12-07T01:46:21.279000+00:00",
+  "CreationTime": "2026-12-07T13:56:26.900000+00:00",
   "RollbackConfiguration": {},
   "StackStatus": "CREATE_COMPLETE",
   "DisableRollback": false,
@@ -24,11 +24,11 @@
   "Outputs": [
     {
       "OutputKey": "ArtifactBucket",
-      "OutputValue": "barberia-eft-academy-cloud-artifacts-p3soinoxpxnb"
+      "OutputValue": "barberia-eft-academy-cloud-artifacts-cwwfdzqwnhyv"
     },
     {
       "OutputKey": "TableName",
-      "OutputValue": "barberia-eft-academy-cloud-Notifications-1U90ISZ0ZGL3X"
+      "OutputValue": "barberia-eft-academy-cloud-Notifications-JPFSCNL19ZBL"
     },
     {
       "OutputKey": "FunctionName",
@@ -36,15 +36,15 @@
     },
     {
       "OutputKey": "DeadLetterQueueUrl",
-      "OutputValue": "https://sqs.us-east-1.amazonaws.com/214325065388/barberia-eft-academy-cloud-DeadLetterQueue-UzR755tWdoLq"
+      "OutputValue": "https://sqs.us-east-1.amazonaws.com/214325065388/barberia-eft-academy-cloud-DeadLetterQueue-ztjawM3cEIBV"
     },
     {
       "OutputKey": "QueueArn",
-      "OutputValue": "arn:aws:sqs:us-east-1:214325065388:barberia-eft-academy-cloud-CitaQueue-0C2X1PnckJc5"
+      "OutputValue": "arn:aws:sqs:us-east-1:214325065388:barberia-eft-academy-cloud-CitaQueue-4DqUlf2X5mzM"
     },
     {
       "OutputKey": "QueueUrl",
-      "OutputValue": "https://sqs.us-east-1.amazonaws.com/214325065388/barberia-eft-academy-cloud-CitaQueue-0C2X1PnckJc5"
+      "OutputValue": "https://sqs.us-east-1.amazonaws.com/214325065388/barberia-eft-academy-cloud-CitaQueue-4DqUlf2X5mzM"
     }
   ],
   "Tags": [
@@ -60,7 +60,7 @@
   "LastOperations": [
     {
       "OperationType": "CREATE_STACK",
-      "OperationId": "00ba8c70-f1e0-11f1-94a4-0affd6c5ff67"
+      "OperationId": "fee96590-f245-11f1-8c49-12ffda8ced09"
     }
   ]
 }

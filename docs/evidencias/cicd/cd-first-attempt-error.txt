@@ -1,0 +1,9 @@
++Prepared archive and scripts; no credentials in artifacts.
+2026-12-07T13:43:51.4257966Z Traceback (most recent call last):
+2026-12-07T13:43:51.4258841Z   File "C:\Users\vicen\Documents\barberia\.tools\academy-runner\_work\barberia\barberia\scripts\academy_pipeline.py", line 35, in <module>
+2026-12-07T13:43:51.4261631Z     aws('s3', 'cp', str(source), 's3://' + bucket + '/' + name, '--only-show-errors')
+2026-12-07T13:43:51.4266013Z   File "C:\Users\vicen\Documents\barberia\.tools\academy-runner\_work\barberia\barberia\scripts\academy.py", line 31, in aws
+2026-12-07T13:43:51.4267610Z     raise RuntimeError(proc.stderr.strip())
+2026-12-07T13:43:51.4268305Z RuntimeError: upload failed: .local\academy\images.tar to s3://barberia-eft-academy-cloud-artifacts-p3soinoxpxnb/images.tar AWS_IO_SOCKET_NOT_CONNECTED: socket not connected.
+2026-12-07T13:43:51.4596656Z ##[error]Process completed with exit code 1.
+2026-12-07T13:43:51.4839606Z 

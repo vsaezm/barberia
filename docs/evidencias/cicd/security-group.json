@@ -1,0 +1,113 @@
+{
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-098055cb4247254f4",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "aws:cloudformation:stack-id",
+          "Value": "arn:aws:cloudformation:us-east-1:214325065388:stack/barberia-eft-academy-compute/d5a93f20-f245-11f1-9ec1-12ffe9da8297"
+        },
+        {
+          "Key": "aws:cloudformation:stack-name",
+          "Value": "barberia-eft-academy-compute"
+        },
+        {
+          "Key": "aws:cloudformation:logical-id",
+          "Value": "SwarmSecurityGroup"
+        },
+        {
+          "Key": "Project",
+          "Value": "barberia-eft-academy"
+        }
+      ],
+      "VpcId": "vpc-0fd8d4d9e4e4a7c5d",
+      "SecurityGroupArn": "arn:aws:ec2:us-east-1:214325065388:security-group/sg-098055cb4247254f4",
+      "OwnerId": "214325065388",
+      "GroupName": "barberia-eft-academy-compute-SwarmSecurityGroup-jtHhUU30e8fo",
+      "Description": "Solo trafico Swarm entre miembros; administracion SSM sin ingreso publico",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 2377,
+          "ToPort": 2377,
+          "UserIdGroupPairs": [
+            {
+              "UserId": "214325065388",
+              "GroupId": "sg-098055cb4247254f4"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "udp",
+          "FromPort": 7946,
+          "ToPort": 7946,
+          "UserIdGroupPairs": [
+            {
+              "UserId": "214325065388",
+              "GroupId": "sg-098055cb4247254f4"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 7946,
+          "ToPort": 7946,
+          "UserIdGroupPairs": [
+            {
+              "UserId": "214325065388",
+              "GroupId": "sg-098055cb4247254f4"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "50",
+          "UserIdGroupPairs": [
+            {
+              "UserId": "214325065388",
+              "GroupId": "sg-098055cb4247254f4"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "udp",
+          "FromPort": 4789,
+          "ToPort": 4789,
+          "UserIdGroupPairs": [
+            {
+              "UserId": "214325065388",
+              "GroupId": "sg-098055cb4247254f4"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    }
+  ]
+}

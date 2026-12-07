@@ -1,0 +1,10 @@
+{
+  "CommandId": "9c1d6d98-03c1-4dc3-a9f9-04ba66c189db",
+  "InstanceId": "i-010aec3f567e25ea3",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T14:00:19.708Z",
+  "ExecutionEndDateTime": "2026-12-07T14:00:33.708Z",
+  "StandardOutputContent": "\nstatus: done\nactive\nactive\nimages.tar: OK\nLoaded image: barberia-eft-api:28bf7f33a7264a64095abce816223ce6159a52d8\nLoaded image: barberia-eft-notificaciones:28bf7f33a7264a64095abce816223ce6159a52d8\nLoaded image: postgres:16-alpine\nbarberia-eft-notificaciones:28bf7f33a7264a64095abce816223ce6159a52d8 3c3733f69ab9\nbarberia-eft-api:28bf7f33a7264a64095abce816223ce6159a52d8 54248f1c52cd\npostgres:16-alpine a3c40a6a77a9\n",
+  "StandardErrorContent": ""
+}

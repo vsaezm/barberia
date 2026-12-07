@@ -1,6 +1,6 @@
 # Informe técnico EFT JVY0101 — Fases 08 a 11
 
-Actualizado el **6 de diciembre de 2026**, America/Santiago. La Fase 08 está cerrada en `0dd1f75`; la Fase 09 local se integró en `2d1c30e`. El despliegue real posterior en AWS Academy completó **11 comprobaciones de integración**, conservadas en [resultado cloud](evidencias/academy/integration-result.json).
+Actualizado el **7 de diciembre de 2026**, America/Santiago. La Fase 08 está cerrada en `0dd1f75`; la Fase 09 local se integró en `2d1c30e`. El despliegue real posterior en AWS Academy completó **11 comprobaciones de integración**, conservadas en [resultado cloud](evidencias/academy/integration-result.json).
 
 Se desplegaron dos EC2 independientes con Docker Swarm, PostgreSQL y ambos microservicios Java 17. Se verificó el flujo API → outbox → SQS → Lambda → DynamoDB → notificaciones, idempotencia, DLQ, migraciones y persistencia. La infraestructura usa exclusivamente la cuenta Academy `214325065388`, perfil `barberia-academy`, región `us-east-1`, LabRole y LabInstanceProfile existentes.
 
@@ -14,9 +14,9 @@ Son muestras breves con concurrencia 2/4/6, no una prueba estadística de mejora
 
 Se corrigieron errores reales de políticas SQS, generación CRLF, comprobaciones HTTP sin timeout, conteo Flyway y parser AWS CLI. La prueba inicial de reinicio directo del contenedor PostgreSQL dejó una tarea fuera del control de Swarm. Se recuperó el volumen mediante actualización del servicio y se cambió su política a `condition: any`; se verificaron después cita, lectura y checksums. Los intentos fallidos se conservan y la reanudación no repitió los escenarios de carga aprobados.
 
-**CI/CD:** el workflow está adaptado a Academy mediante un runner Windows dedicado con el perfil local, sin OIDC ni exportación de claves. Su ejecución en GitHub sigue pendiente porque no se autorizó publicar. **No se afirma que una ejecución SSM equivalga a GitHub Actions aprobado.** El video y audio individuales también permanecen pendientes.
+**CI/CD aprobado en GitHub Actions:** [CI](https://github.com/vsaezm/barberia/actions/runs/47831877126) y [CI + CD real](https://github.com/vsaezm/barberia/actions/runs/47832012765), commit `79ab951`. El primer intento CD falló al transferir a S3; se reintentó sólo CD con cliente clásico, reutilizando CI aprobado. El despliegue y smoke cloud terminaron correctamente. El runner efímero se retiró y GitHub confirmó cero runners registrados.
 
-Presupuesto previo: **1,2928 USD con reserva**, inferior al máximo autorizado de 5 USD. Véanse [costos](COSTOS-ACADEMY.md), [operación y apagado](FASES-09-11-ACADEMY.md) y [diagrama de arquitectura real](arquitectura-academy.png). Se conserva el historial original `9a6f6a175015574ab365a15bd112a7082938884c`; no se publicó en GitHub ni se modificaron recursos ajenos.
+Presupuesto inicial: **1,2928 USD con reserva**; reserva conservadora acumulada de las tres sesiones: **3,90 USD**, inferior al máximo autorizado de 5 USD. Facturación definitiva pendiente de consolidación. Véanse [costos](COSTOS-ACADEMY.md), [operación y apagado](FASES-09-11-ACADEMY.md) y [diagrama de arquitectura real](arquitectura-academy.png). Se conserva el historial original `9a6f6a175015574ab365a15bd112a7082938884c`; no se publicó en GitHub ni se modificaron recursos ajenos.
 
 ## Validación local anterior conservada
 
@@ -84,26 +84,34 @@ Fuente: pauta `EFT_JVY0101_Estudiante.pdf` de Descargas. “Validado” indica a
 | 7 | 6% | CRUD persistente | Cita y lectura conservadas tras recuperación Swarm de DB y recreación de notificaciones | Explicar recuperación y límites |
 | 8 | 3% | JPA y relaciones | Validado en PostgreSQL; relación, claves, cascada y lecturas | Explicación del modelo |
 | 9 | 3% | Maven y artefactos | JDK 21 para compilar; objetivo y runtime Java 17 | Mostrar comandos |
-| 10 | 3% | Git, ramas y commits | Historial original y commits locales descriptivos conservados | Publicación remota no autorizada |
+| 10 | 3% | Git, ramas y commits | Historial y commits publicados sin force push en vsaezm/barberia | Presentación individual |
 | 11 | 3% | Dockerfile e imágenes | Imágenes verificadas reutilizadas en EC2; SHA-256 de traslado y Java real | Presentación individual |
 | 12 | 3% | Compose/Swarm | Stack real EC2: 3 servicios, secreto, overlay y volumen persistente | Presentación individual |
-| 13 | 6% | Pipeline CI/CD cloud | Workflow Academy implementado; CD manual en runner dedicado | Publicar, registrar runner y ejecutar GitHub Actions |
-| 14 | 3% | Configuración cloud en pipeline | CloudFormation desplegado realmente; CD usa SSM y perfil Academy; IaC validada | Validar job desde GitHub con autorización |
-| 15 | 5% | Pipeline exitoso en nube | Despliegue SSM aprobado; corrida GitHub Actions pendiente | Autorización de publicación y ejecución real |
+| 13 | 6% | Pipeline CI/CD cloud | CI y CD real GitHub Actions aprobados; runner efímero y entorno main | Presentación individual |
+| 14 | 3% | Configuración cloud en pipeline | Despliegue por perfil Academy/SSM, imágenes por commit, infraestructura validada | Explicación individual |
+| 15 | 5% | Pipeline exitoso en nube | Run 47835983633 success: construcción, traslado privado, Swarm y evento nuevo | Presentación individual |
 | 16 | 6% | Swarm manager/worker | Dos EC2 independientes Ready/Active y servicios comunicados | Explicar límite de una AZ y PG sin réplica |
 | 17 | 3% | Escalabilidad bajo carga | 1/2/3 réplicas en EC2; 30/60/90 peticiones sin errores; p50/p95 registrados | No inferir mejora estadística; exposición individual |
 | 18 | 10% | FaaS y colas | SQS, Lambda, DynamoDB, duplicados y traslado de mensaje inválido a DLQ comprobados | Demostración individual |
 | 19 | 8% | Video estructurado | Pendiente | Video individual de 5–15 minutos, voz y explicación propias |
 | 20 | 5% | Audio claro | Pendiente | Grabación y revisión de volumen/ruido |
 
-IE18 reúne FaaS y cola en un único indicador del 10%. No corresponde atribuir 20/20 sin la corrida CI/CD remota y las evidencias personales faltantes.
+IE18 reúne FaaS y cola en un único indicador del 10%. No corresponde atribuir 20/20 sin las evidencias personales de video y audio faltantes.
 
 ## Estado final y límites
 
-Fase 09 cloud y componente serverless de Fase 10 comprobados. Fase 11 reúne evidencias reales, regresiones, diagrama y matriz. La corrida GitHub Actions y los indicadores personales requieren intervención/autorización; no se atribuye 20/20 ni una calificación académica.
+Fase 09 cloud y componente serverless de Fase 10 comprobados. Fase 11 reúne evidencias reales, regresiones, diagrama y matriz. La corrida GitHub Actions ya está aprobada. Los indicadores 1–18 tienen evidencia técnica; su explicación individual sigue formando parte de la evaluación. IE19 y IE20 requieren grabar y revisar video/audio; no se atribuye una nota académica.
 
 La retirada presupuestaria del entorno temporal, el respaldo local y los IDs de recursos se documentan en [Fases 09–11 Academy](FASES-09-11-ACADEMY.md). Las evidencias sobreviven al retiro de recursos. Los entornos Docker de otras fases y proyectos se conservan.
 
 ## Uso de IA
 
 OpenAI Codex se utilizó para integrar código, configurar contenedores, corregir defectos, automatizar pruebas y registrar resultados. Los estudiantes deben revisar el contenido y declarar este uso. Las justificaciones, conclusiones y reflexiones individuales exigidas por la pauta deben elaborarlas los estudiantes; este documento es un registro técnico de ejecución.
+
+## Cierre de la entrega — 7 diciembre 2026
+
+Evidencias nuevas: `docs/evidencias/cicd/`. La ejecución CD terminó el 7 de diciembre a las 13:48 UTC (10:48 en Santiago), antes del plazo de 19:00. La entrega técnica conserva los intentos fallidos y su corrección. El guion y comandos de grabación están en [VIDEO-EFT.md](VIDEO-EFT.md). Se retiran los recursos temporales después de la validación; las evidencias y el respaldo local sobreviven a esa retirada.
+
+Cierre reforzado: [run 47835983633](https://github.com/vsaezm/barberia/actions/runs/47835983633) **success**, commit `28bf7f3`. Evento nuevo `61c5197f-c4a0-424b-8a6a-317121b56484`, procesado a las **14:02:24 UTC / 11:02:24 Santiago del 7 diciembre 2026**. Evidencia SSM `ssm-b774bec2-8068-4da3-a749-98cf22704a1c.json` y logs Lambda guardados en `docs/evidencias/cicd/`. Esta ejecución sustituye al smoke anterior para acreditar la integración de un evento fresco.
+
+Retirada final confirmada el 7 diciembre 2026 a las 14:07:38 UTC / 11:07:38 Santiago: ambos stacks propios `DELETE_COMPLETE`, instancias terminadas sin discos adjuntos, cero runners registrados. Se conserva solamente el stack del laboratorio. Evidencia: `docs/evidencias/cicd/final-cleanup.json`.

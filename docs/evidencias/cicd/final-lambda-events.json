@@ -1,0 +1,44 @@
+[
+  {
+    "logStreamName": "2026/12/07/[$LATEST]50696d34c0994350b0870c75133c0caf",
+    "timestamp": 1796652144086,
+    "message": "INIT_START Runtime Version: python:3.12.mainlinev2.v86\tRuntime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534\n",
+    "ingestionTime": 1796652149436,
+    "eventId": "40066681675655613806141816449625417620199073352519122944"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]50696d34c0994350b0870c75133c0caf",
+    "timestamp": 1796652144500,
+    "message": "[INFO]\t2026-12-07T14:02:24.500Z\t\tFound credentials in environment variables.\n",
+    "ingestionTime": 1796652149436,
+    "eventId": "40066681684888122318333494430221204985075495015995015169"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]50696d34c0994350b0870c75133c0caf",
+    "timestamp": 1796652144624,
+    "message": "START RequestId: d9401a52-0bac-58d6-902d-79c2b507afc1 Version: $LATEST\n",
+    "ingestionTime": 1796652149436,
+    "eventId": "40066681687653414722951291699771634050883891842736586754"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]50696d34c0994350b0870c75133c0caf",
+    "timestamp": 1796652144921,
+    "message": "[INFO]\t2026-12-07T14:02:24.921Z\td9401a52-0bac-58d6-902d-79c2b507afc1\tEvento procesado: 61c5197f-c4a0-424b-8a6a-317121b56484\n",
+    "ingestionTime": 1796652149436,
+    "eventId": "40066681694276736046914886772807742377860455210012770307"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]50696d34c0994350b0870c75133c0caf",
+    "timestamp": 1796652144941,
+    "message": "END RequestId: d9401a52-0bac-58d6-902d-79c2b507afc1\n",
+    "ingestionTime": 1796652149436,
+    "eventId": "40066681694722750950885499235638456743313422440132378628"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]50696d34c0994350b0870c75133c0caf",
+    "timestamp": 1796652144941,
+    "message": "REPORT RequestId: d9401a52-0bac-58d6-902d-79c2b507afc1\tDuration: 316.52 ms\tBilled Duration: 850 ms\tMemory Size: 128 MB\tMax Memory Used: 90 MB\tInit Duration: 533.47 ms\t\n",
+    "ingestionTime": 1796652149436,
+    "eventId": "40066681694722750950885499235638456743313422440132378629"
+  }
+]

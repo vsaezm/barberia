@@ -1,0 +1,10 @@
+{
+  "CommandId": "3fe5c9b4-9b66-487e-bc2c-f9f457448f02",
+  "InstanceId": "i-031bcfd7750e9171c",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T13:47:08.535Z",
+  "ExecutionEndDateTime": "2026-12-07T13:47:09.535Z",
+  "StandardOutputContent": "Manager EFT listo; secreto conservado en Swarm.\nWorker join command ID: 4550a610-2d66-4c08-935d-cc816e4a69e4\n",
+  "StandardErrorContent": ""
+}

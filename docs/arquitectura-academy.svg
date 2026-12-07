@@ -6,21 +6,21 @@
 <rect x="30" y="120" width="620" height="85" rx="12" fill="#e0e7ff" stroke="#94a3b8"/>
 <text x="340.0" y="155.33333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Equipo local · perfil barberia-academy</text>
 <text x="340.0" y="182.33333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">CloudFormation / SSM · artefactos en S3 privado</text>
-<rect x="750" y="120" width="620" height="85" rx="12" fill="#fef3c7" stroke="#94a3b8"/>
-<text x="1060.0" y="155.33333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">GitHub Actions preparado · runner Windows dedicado</text>
-<text x="1060.0" y="182.33333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Ejecución remota pendiente de autorización de publicación</text>
+<rect x="750" y="120" width="620" height="85" rx="12" fill="#dcfce7" stroke="#94a3b8"/>
+<text x="1060.0" y="155.33333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">GitHub Actions CI/CD aprobado · runner efímero</text>
+<text x="1060.0" y="182.33333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Commit 28bf7f3 · runner retirado al finalizar</text>
 <rect x="30" y="240" width="1340" height="70" rx="12" fill="#e2e8f0" stroke="#94a3b8"/>
 <text x="700.0" y="281.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">VPC existente · us-east-1a · SG propio sin ingreso público · IMDSv2 + LabInstanceProfile</text>
 <rect x="60" y="350" width="570" height="185" rx="12" fill="#dcfce7" stroke="#94a3b8"/>
-<text x="345.0" y="408.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">EC2 manager · t3.medium · 172.31.0.62</text>
-<text x="345.0" y="435.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Notificaciones Java 17 · lecturas JPA</text>
+<text x="345.0" y="408.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">EC2 manager · t3.medium · 172.31.15.235</text>
+<text x="345.0" y="435.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">API + notificaciones · Java 17 · lecturas JPA</text>
 <text x="345.0" y="462.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">PostgreSQL 16 · volumen gp3 · Flyway</text>
-<text x="345.0" y="489.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">i-0f6b207e80f0ef1a9</text>
+<text x="345.0" y="489.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">i-010aec3f567e25ea3</text>
 <rect x="770" y="350" width="570" height="185" rx="12" fill="#dcfce7" stroke="#94a3b8"/>
-<text x="1055.0" y="408.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">EC2 worker · t3.medium · 172.31.15.215</text>
-<text x="1055.0" y="435.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">API Spring Boot · Java 17 · 2 réplicas al cierre</text>
+<text x="1055.0" y="408.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">EC2 worker · t3.medium · 172.31.5.70</text>
+<text x="1055.0" y="435.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">API Spring Boot · Java 17 · segunda réplica</text>
 <text x="1055.0" y="462.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Outbox transaccional · escalado validado 1/2/3</text>
-<text x="1055.0" y="489.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">i-08877371990ecd348</text>
+<text x="1055.0" y="489.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">i-0f2a35f8783dac850</text>
 <path d="M630 440 L770 440" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="700" y="420" font-family="Arial" font-size="17" text-anchor="middle" fill="#334155">Overlay cifrada</text>
 <rect x="1010" y="630" width="330" height="100" rx="12" fill="#fef3c7" stroke="#94a3b8"/>

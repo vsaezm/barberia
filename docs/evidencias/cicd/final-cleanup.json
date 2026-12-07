@@ -1,0 +1,35 @@
+{
+  "checkedAtUtc": "2026-12-07T14:07:38.862003+00:00",
+  "stacks": {
+    "compute": "DELETE_COMPLETE",
+    "cloud": "DELETE_COMPLETE"
+  },
+  "remainingProjectInstances": [
+    {
+      "instanceId": "i-031bcfd7750e9171c",
+      "state": "terminated",
+      "attachedDisks": 0
+    },
+    {
+      "instanceId": "i-0031cc7417501d068",
+      "state": "terminated",
+      "attachedDisks": 0
+    },
+    {
+      "instanceId": "i-010aec3f567e25ea3",
+      "state": "terminated",
+      "attachedDisks": 0
+    },
+    {
+      "instanceId": "i-0f2a35f8783dac850",
+      "state": "terminated",
+      "attachedDisks": 0
+    }
+  ],
+  "activeStacks": [
+    {
+      "StackName": "c233401a5872621l18960903t1w214325065388",
+      "StackStatus": "CREATE_COMPLETE"
+    }
+  ]
+}

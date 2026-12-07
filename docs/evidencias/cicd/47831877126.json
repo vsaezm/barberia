@@ -1,0 +1,125 @@
+{
+  "id": 47831877126,
+  "head_sha": "79ab9517b6f93c45d10ab050e121ac6c1d1581fb",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/vsaezm/barberia/actions/runs/47831877126",
+  "created_at": "2026-12-07T13:33:35Z",
+  "updated_at": "2026-12-07T13:35:19Z",
+  "jobs": [
+    {
+      "id": 146672595910,
+      "name": "build-test",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T13:33:41Z",
+          "completed_at": "2026-12-07T13:33:42Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T13:33:42Z",
+          "completed_at": "2026-12-07T13:33:43Z"
+        },
+        {
+          "name": "Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T13:33:43Z",
+          "completed_at": "2026-12-07T13:33:44Z"
+        },
+        {
+          "name": "Compile, test and package API and notifications",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T13:33:44Z",
+          "completed_at": "2026-12-07T13:34:25Z"
+        },
+        {
+          "name": "Run existing Postman collection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T13:34:25Z",
+          "completed_at": "2026-12-07T13:34:39Z"
+        },
+        {
+          "name": "Test serverless handler without cloud access",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T13:34:39Z",
+          "completed_at": "2026-12-07T13:34:39Z"
+        },
+        {
+          "name": "Validate infrastructure without AWS access",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T13:34:39Z",
+          "completed_at": "2026-12-07T13:34:50Z"
+        },
+        {
+          "name": "Verify persistence across JVM restarts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-07T13:34:50Z",
+          "completed_at": "2026-12-07T13:35:06Z"
+        },
+        {
+          "name": "Archive test reports and jars",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-07T13:35:06Z",
+          "completed_at": "2026-12-07T13:35:12Z"
+        },
+        {
+          "name": "Post Run actions/setup-java@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-07T13:35:12Z",
+          "completed_at": "2026-12-07T13:35:16Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-07T13:35:16Z",
+          "completed_at": "2026-12-07T13:35:16Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-07T13:35:16Z",
+          "completed_at": "2026-12-07T13:35:16Z"
+        }
+      ],
+      "runner_name": "GitHub Actions 1000000007"
+    },
+    {
+      "id": 146673690276,
+      "name": "deploy-academy",
+      "status": "completed",
+      "conclusion": "skipped",
+      "steps": [],
+      "runner_name": null
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "ArtifactBucket": "barberia-eft-academy-cloud-artifacts-cwwfdzqwnhyv",
+  "TableName": "barberia-eft-academy-cloud-Notifications-JPFSCNL19ZBL",
+  "FunctionName": "barberia-eft-academy-process-cita",
+  "DeadLetterQueueUrl": "https://sqs.us-east-1.amazonaws.com/214325065388/barberia-eft-academy-cloud-DeadLetterQueue-ztjawM3cEIBV",
+  "QueueArn": "arn:aws:sqs:us-east-1:214325065388:barberia-eft-academy-cloud-CitaQueue-4DqUlf2X5mzM",
+  "QueueUrl": "https://sqs.us-east-1.amazonaws.com/214325065388/barberia-eft-academy-cloud-CitaQueue-4DqUlf2X5mzM"
+}

@@ -1,0 +1,10 @@
+{
+  "CommandId": "ece823ad-4239-4e1d-b6bf-400261871c56",
+  "InstanceId": "i-031bcfd7750e9171c",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T13:48:22.516Z",
+  "ExecutionEndDateTime": "2026-12-07T13:48:25.516Z",
+  "StandardOutputContent": "[\n  {\n    \"eventId\": \"9e7b82f4-dfc7-4bb2-a84b-00e0d7c22d22\",\n    \"citaId\": 4,\n    \"estado\": \"PROCESADA\",\n    \"procesadoEn\": \"2026-12-07T01:56:37.406151+00:00\"\n  }\n]\nSMOKE CRUD + SQS + LAMBDA + DYNAMODB: OK\n",
+  "StandardErrorContent": ""
+}

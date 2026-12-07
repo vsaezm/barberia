@@ -1,0 +1,51 @@
+{
+  "runners": {
+    "total_count": 0,
+    "runners": []
+  },
+  "artifacts": {
+    "total_count": 2,
+    "artifacts": [
+      {
+        "id": 16068580124,
+        "node_id": "MDg6QXJ0aWZhY3QxNjA2ODU4MDEyNA==",
+        "name": "academy-deployment-evidence",
+        "size_in_bytes": 57252,
+        "url": "https://api.github.com/repos/vsaezm/barberia/actions/artifacts/16068580124",
+        "archive_download_url": "https://api.github.com/repos/vsaezm/barberia/actions/artifacts/16068580124/zip",
+        "expired": false,
+        "digest": "sha256:392fef94fe759a1ed116b569328ef8d1eb8a82627b06a9bd89bbe28c98c1acea",
+        "created_at": "2026-12-07T14:02:36Z",
+        "updated_at": "2026-12-07T14:02:36Z",
+        "expires_at": "2027-03-07T13:56:00Z",
+        "workflow_run": {
+          "id": 47835983633,
+          "repository_id": 1412512881,
+          "head_repository_id": 1412512881,
+          "head_branch": "main",
+          "head_sha": "28bf7f33a7264a64095abce816223ce6159a52d8"
+        }
+      },
+      {
+        "id": 16067266695,
+        "node_id": "MDg6QXJ0aWZhY3QxNjA2NzI2NjY5NQ==",
+        "name": "java-and-test-reports",
+        "size_in_bytes": 126307743,
+        "url": "https://api.github.com/repos/vsaezm/barberia/actions/artifacts/16067266695",
+        "archive_download_url": "https://api.github.com/repos/vsaezm/barberia/actions/artifacts/16067266695/zip",
+        "expired": false,
+        "digest": "sha256:1963b70dd4d0a7984551041d63a12ecbf9afc50b453c3d8bc5b1b819d159f159",
+        "created_at": "2026-12-07T13:57:39Z",
+        "updated_at": "2026-12-07T13:57:39Z",
+        "expires_at": "2027-03-07T13:56:00Z",
+        "workflow_run": {
+          "id": 47835983633,
+          "repository_id": 1412512881,
+          "head_repository_id": 1412512881,
+          "head_branch": "main",
+          "head_sha": "28bf7f33a7264a64095abce816223ce6159a52d8"
+        }
+      }
+    ]
+  }
+}

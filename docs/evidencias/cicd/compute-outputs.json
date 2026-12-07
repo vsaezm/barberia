@@ -1,0 +1,9 @@
+{
+  "ManagerPrivateIp": "172.31.15.235",
+  "ManagerInstanceId": "i-010aec3f567e25ea3",
+  "WorkerPublicIp": "44.203.42.251",
+  "SecurityGroupId": "sg-098055cb4247254f4",
+  "ManagerPublicIp": "44.222.165.171",
+  "WorkerInstanceId": "i-0f2a35f8783dac850",
+  "WorkerPrivateIp": "172.31.5.70"
+}

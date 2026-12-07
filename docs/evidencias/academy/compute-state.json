@@ -1,5 +1,5 @@
 {
-  "StackId": "arn:aws:cloudformation:us-east-1:214325065388:stack/barberia-eft-academy-compute/5c6aa510-f1df-11f1-94d7-12ffe817fc79",
+  "StackId": "arn:aws:cloudformation:us-east-1:214325065388:stack/barberia-eft-academy-compute/d5a93f20-f245-11f1-9ec1-12ffe9da8297",
   "StackName": "barberia-eft-academy-compute",
   "Description": "Barberia Academy - dos EC2 temporales, LabInstanceProfile, SSM, apagado a 3 horas",
   "Parameters": [
@@ -29,7 +29,7 @@
       "ResolvedValue": "ami-03131b864b200af53"
     }
   ],
-  "CreationTime": "2026-12-07T01:41:45.631000+00:00",
+  "CreationTime": "2026-12-07T13:55:17.716000+00:00",
   "RollbackConfiguration": {},
   "StackStatus": "CREATE_COMPLETE",
   "DisableRollback": false,
@@ -41,31 +41,31 @@
   "Outputs": [
     {
       "OutputKey": "ManagerPrivateIp",
-      "OutputValue": "172.31.0.62"
+      "OutputValue": "172.31.15.235"
     },
     {
       "OutputKey": "ManagerInstanceId",
-      "OutputValue": "i-0f6b207e80f0ef1a9"
+      "OutputValue": "i-010aec3f567e25ea3"
     },
     {
       "OutputKey": "WorkerPublicIp",
-      "OutputValue": "3.236.75.215"
+      "OutputValue": "44.203.42.251"
     },
     {
       "OutputKey": "SecurityGroupId",
-      "OutputValue": "sg-020e6a118e5c44f59"
+      "OutputValue": "sg-098055cb4247254f4"
     },
     {
       "OutputKey": "ManagerPublicIp",
-      "OutputValue": "98.80.139.76"
+      "OutputValue": "44.222.165.171"
     },
     {
       "OutputKey": "WorkerInstanceId",
-      "OutputValue": "i-08877371990ecd348"
+      "OutputValue": "i-0f2a35f8783dac850"
     },
     {
       "OutputKey": "WorkerPrivateIp",
-      "OutputValue": "172.31.15.215"
+      "OutputValue": "172.31.5.70"
     }
   ],
   "Tags": [
@@ -81,7 +81,7 @@
   "LastOperations": [
     {
       "OperationType": "CREATE_STACK",
-      "OperationId": "5c6bb680-f1df-11f1-94d7-12ffe817fc79"
+      "OperationId": "d5aa77a0-f245-11f1-9ec1-12ffe9da8297"
     }
   ]
 }

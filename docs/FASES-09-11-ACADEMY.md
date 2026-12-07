@@ -67,7 +67,7 @@ CD se inicia manualmente, requiere CI correcto, rama main y entorno protegido `a
 
 `scripts/academy_pipeline.py` verifica la cuenta, exige nodos ya activos, construye imágenes etiquetadas por commit, las transfiere al bucket privado, despliega mediante SSM y ejecuta smoke real. No crea nuevas EC2 ni registra runners. El límite de tiempo del job es 35 minutos; cada nuevo encendido requiere revisar presupuesto y expiración de la sesión del laboratorio.
 
-**No se publicó ni ejecutó GitHub Actions**: el usuario no autorizó publicación. Quedan pendientes publicar los commits, configurar el entorno con aprobación, registrar el runner y ejecutar una corrida real. No se presenta la ejecución local/SSM como una ejecución GitHub Actions exitosa.
+**Estado histórico al 6 de diciembre: no se había publicado ni ejecutado GitHub Actions**: el usuario no autorizó publicación. Quedan pendientes publicar los commits, configurar el entorno con aprobación, registrar el runner y ejecutar una corrida real. No se presenta la ejecución local/SSM como una ejecución GitHub Actions exitosa.
 
 ## Operación y conservación del crédito
 
@@ -96,8 +96,20 @@ Las respuestas seleccionadas AWS/SSM están en [evidencias/academy](evidencias/a
 
 La presentación individual, el video de 5–15 minutos y su audio requieren participación de los estudiantes. No corresponde afirmar aprobación académica automática de los veinte indicadores.
 
-## Continuaci?n autorizada ? 7 diciembre 2026
+## Continuación autorizada — 7 diciembre 2026
 
-El propietario autoriz? publicaci?n sin force push y ejecuci?n real CI/CD. Auditor?a previa: 180 blobs hist?ricos y evidencias pendientes examinados, sin patrones de secretos detectados. El ?nico colaborador con escritura es vsaezm. Se utiliza runner ef?mero, con etiqueta exclusiva, para despacho manual por el propietario desde main; los PR usan runners hospedados sin perfil AWS local. Se retirar? el runner al concluir.
+El propietario autorizó publicación sin force push y ejecución real CI/CD. Auditoría previa: 180 blobs históricos y evidencias pendientes examinados, sin patrones de secretos detectados. El único colaborador con escritura es vsaezm. Se utiliza runner efímero, con etiqueta exclusiva, para despacho manual por el propietario desde main; los PR usan runners hospedados sin perfil AWS local. Se retirará el runner al concluir.
 
-Cost Explorer mostr? 0 USD, dato sujeto a retraso. La sesi?n EC2 anterior dur? aproximadamente 31 minutos (c?mputo/IPv4/EBS estimados 0,052 USD); se conserva una reserva acumulada de 2,60 USD para ambas sesiones, serverless y artefactos, inferior al m?ximo de 5 USD. Se recrean s?lo dos EC2 y se reutiliza el stack serverless existente.
+Cost Explorer mostró 0 USD, dato sujeto a retraso. La sesión EC2 anterior duró aproximadamente 31 minutos (cómputo/IPv4/EBS estimados 0,052 USD); se conserva una reserva acumulada de 2,60 USD para ambas sesiones, serverless y artefactos, inferior al máximo de 5 USD. Se recrean sólo dos EC2 y se reutiliza el stack serverless existente.
+
+## Resultado final CI/CD — 7 diciembre 2026
+
+Publicación autorizada sin force push. CI run `47831877126` aprobado. Run manual `47832012765` aprobado, incluyendo CD real del commit `79ab951`: imágenes de ambos microservicios, transferencia privada S3, manager/worker Swarm, healthchecks y smoke CRUD/serverless real. Primer intento CD falló por `AWS_IO_SOCKET_NOT_CONNECTED`; se reintentó sólo ese job con `s3.preferred_transfer_client=classic` y concurrencia 2 en configuración local sin claves. CI no se repitió durante el reintento.
+
+Runner Windows 2.338.2, efímero de un job; registro retirado automáticamente y cero runners confirmados por API. Entorno Academy limitado a main; job exige propietario vsaezm, repositorio esperado y despacho manual; todos los colaboradores externos requieren aprobación. No se almacenaron credenciales AWS en GitHub.
+
+El estado anterior de los apartados de preparación se conserva como contexto histórico y queda actualizado por este cierre. Los recursos nuevos y pasos reales están en `docs/evidencias/cicd/`; el diagrama del 6 de diciembre sigue siendo una evidencia histórica, con IDs distintos de la sesión CD del día 7.
+
+Cierre reforzado: [run 47835983633](https://github.com/vsaezm/barberia/actions/runs/47835983633) **success**, commit `28bf7f3`. Evento nuevo `61c5197f-c4a0-424b-8a6a-317121b56484`, procesado a las **14:02:24 UTC / 11:02:24 Santiago del 7 diciembre 2026**. Evidencia SSM `ssm-b774bec2-8068-4da3-a749-98cf22704a1c.json` y logs Lambda guardados en `docs/evidencias/cicd/`. Esta ejecución sustituye al smoke anterior para acreditar la integración de un evento fresco.
+
+Retirada final confirmada el 7 diciembre 2026 a las 14:07:38 UTC / 11:07:38 Santiago: ambos stacks propios `DELETE_COMPLETE`, instancias terminadas sin discos adjuntos, cero runners registrados. Se conserva solamente el stack del laboratorio. Evidencia: `docs/evidencias/cicd/final-cleanup.json`.
