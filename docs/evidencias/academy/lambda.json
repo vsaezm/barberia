@@ -1,0 +1,11 @@
+{
+  "FunctionName": "barberia-eft-academy-process-cita",
+  "Runtime": "python3.12",
+  "Role": "arn:aws:iam::214325065388:role/LabRole",
+  "Handler": "index.handler",
+  "Timeout": 15,
+  "MemorySize": 128,
+  "CodeSha256": "IvoSX8yozDFy1DWEqNokitgGWfJ57YOclC38tz8sOs8=",
+  "State": "Active",
+  "LastUpdateStatus": "Successful"
+}

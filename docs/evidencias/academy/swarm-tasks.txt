@@ -1,0 +1,22 @@
+ID                          NAME                            IMAGE                                       NODE                            DESIRED STATE   CURRENT STATE            ERROR                       PORTS
+46csr55cc66hnf8oxe14q4g2e   barberia_api.1                  barberia-eft-phase08-api:local              ip-172-31-15-215.ec2.internal   Running         Running 3 minutes ago                                
+p58k8wz9pu433w7nn8y9stj45    \_ barberia_api.1              barberia-eft-phase08-api:local              ip-172-31-0-62.ec2.internal     Shutdown        Failed 4 minutes ago     "task: non-zero exit (1)"   
+0iv3cdcjgr3kh2jmxg9fvy45v    \_ barberia_api.1              barberia-eft-phase08-api:local              ip-172-31-15-215.ec2.internal   Shutdown        Failed 4 minutes ago     "task: non-zero exit (1)"   
+jsgxik5um8plxge974lqt8mm1    \_ barberia_api.1              barberia-eft-phase08-api:local              ip-172-31-15-215.ec2.internal   Shutdown        Failed 5 minutes ago     "task: non-zero exit (1)"   
+lmz66g7f0c93q49kzuiq9dxlk    \_ barberia_api.1              barberia-eft-phase08-api:local              ip-172-31-0-62.ec2.internal     Shutdown        Failed 5 minutes ago     "task: non-zero exit (1)"   
+jnvpzt3ua9k53wuucx2pjthul   barberia_api.2                  barberia-eft-phase08-api:local              ip-172-31-15-215.ec2.internal   Running         Running 3 minutes ago                                
+syl14s77n9yamdi64pi0o1rh1    \_ barberia_api.2              barberia-eft-phase08-api:local              ip-172-31-0-62.ec2.internal     Shutdown        Failed 4 minutes ago     "task: non-zero exit (1)"   
+uihl6xw6fz7qf4t60az6tyrgd    \_ barberia_api.2              barberia-eft-phase08-api:local              ip-172-31-15-215.ec2.internal   Shutdown        Failed 4 minutes ago     "task: non-zero exit (1)"   
+sr8eal51esdzmkuxzfqhr13us    \_ barberia_api.2              barberia-eft-phase08-api:local              ip-172-31-0-62.ec2.internal     Shutdown        Failed 5 minutes ago     "task: non-zero exit (1)"   
+5sa8pzu5olsyogl3rig7omfj1    \_ barberia_api.2              barberia-eft-phase08-api:local              ip-172-31-0-62.ec2.internal     Shutdown        Failed 5 minutes ago     "task: non-zero exit (1)"   
+ep2l384dz19h5ja9dkrl3atts   barberia_api.3                  barberia-eft-phase08-api:local              ip-172-31-0-62.ec2.internal     Shutdown        Failed 3 minutes ago     "task: non-zero exit (1)"   
+6y7om526y37i0oq56nkokyt8e    \_ barberia_api.3              barberia-eft-phase08-api:local              ip-172-31-0-62.ec2.internal     Shutdown        Failed 4 minutes ago     "task: non-zero exit (1)"   
+mq1xbb38vfqibzwjnhl6i3wrb    \_ barberia_api.3              barberia-eft-phase08-api:local              ip-172-31-15-215.ec2.internal   Shutdown        Failed 4 minutes ago     "task: non-zero exit (1)"   
+wj0l7jex67pymu9gbec3gp7om    \_ barberia_api.3              barberia-eft-phase08-api:local              ip-172-31-0-62.ec2.internal     Shutdown        Failed 5 minutes ago     "task: non-zero exit (1)"   
+q3cn319sbh6j3a0rfztwdeiv3   barberia_db.1                   postgres:16-alpine                          ip-172-31-0-62.ec2.internal     Running         Running 3 minutes ago                                
+o97rxgayprgn8hoznxld3luo4    \_ barberia_db.1               postgres:16-alpine                          ip-172-31-0-62.ec2.internal     Shutdown        Complete 9 minutes ago                               
+leux0huyt8zehgt8p3epqa756   barberia_notificaciones.1       barberia-eft-phase08-notificaciones:local   ip-172-31-0-62.ec2.internal     Running         Running 2 minutes ago                                
+1g5tygei4kghzyn68lkn17wiw    \_ barberia_notificaciones.1   barberia-eft-phase08-notificaciones:local   ip-172-31-0-62.ec2.internal     Shutdown        Shutdown 3 minutes ago                               
+m14686ndkdqf25wzyjt6f2emt    \_ barberia_notificaciones.1   barberia-eft-phase08-notificaciones:local   ip-172-31-0-62.ec2.internal     Shutdown        Failed 4 minutes ago     "task: non-zero exit (1)"   
+rllvo9noilwvlmemg4gl9u9j5    \_ barberia_notificaciones.1   barberia-eft-phase08-notificaciones:local   ip-172-31-15-215.ec2.internal   Shutdown        Failed 4 minutes ago     "task: non-zero exit (1)"   
+ryie05dpjjmnzr89tnj3mf2jz    \_ barberia_notificaciones.1   barberia-eft-phase08-notificaciones:local   ip-172-31-15-215.ec2.internal   Shutdown        Failed 4 minutes ago     "task: non-zero exit (1)"   

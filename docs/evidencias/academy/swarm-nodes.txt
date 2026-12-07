@@ -1,0 +1,3 @@
+ID                            HOSTNAME                        STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+fs4lgl4gqiz10jj9wwotpoq6a *   ip-172-31-0-62.ec2.internal     Ready     Active         Leader           25.0.18
+zhr50h27zfoncnxohgawr8yv9     ip-172-31-15-215.ec2.internal   Ready     Active                          25.0.18

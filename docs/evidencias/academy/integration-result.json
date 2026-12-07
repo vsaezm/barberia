@@ -1,0 +1,167 @@
+{
+  "startedAt": "2026-12-07T01:56:33Z",
+  "checks": [
+    {
+      "name": "Both cloud health endpoints UP",
+      "passed": true,
+      "evidence": [
+        {
+          "status": "UP"
+        },
+        {
+          "status": "UP"
+        }
+      ]
+    },
+    {
+      "name": "PostgreSQL Flyway three successful migrations",
+      "passed": true,
+      "evidence": "notificaciones|1|-760091067|t\npublic|1|1805796174|t\npublic|2|1429633102|t"
+    },
+    {
+      "name": "API transactional outbox -> SQS -> Lambda -> DynamoDB -> notifications",
+      "passed": true,
+      "evidence": [
+        {
+          "eventId": "9e7b82f4-dfc7-4bb2-a84b-00e0d7c22d22",
+          "citaId": 4,
+          "estado": "PROCESADA",
+          "procesadoEn": "2026-12-07T01:56:37.406151+00:00"
+        }
+      ]
+    },
+    {
+      "name": "1 replicas under real HTTP load, persisted cita retained",
+      "passed": true,
+      "evidence": {
+        "replicas": 1,
+        "requests": 30,
+        "errors": 0,
+        "p50Ms": 14.507225499983178,
+        "p95Ms": 36.245613000005505,
+        "tasks": "barberia_api.1|ip-172-31-15-215.ec2.internal|Running 5 minutes ago"
+      }
+    },
+    {
+      "name": "2 replicas under real HTTP load, persisted cita retained",
+      "passed": true,
+      "evidence": {
+        "replicas": 2,
+        "requests": 60,
+        "errors": 0,
+        "p50Ms": 17.924355499985722,
+        "p95Ms": 304.44623599998977,
+        "tasks": "barberia_api.1|ip-172-31-15-215.ec2.internal|Running 6 minutes ago\nbarberia_api.2|ip-172-31-0-62.ec2.internal|Running 38 seconds ago"
+      }
+    },
+    {
+      "name": "3 replicas under real HTTP load, persisted cita retained",
+      "passed": true,
+      "evidence": {
+        "replicas": 3,
+        "requests": 90,
+        "errors": 0,
+        "p50Ms": 29.390419500032294,
+        "p95Ms": 349.40475999997034,
+        "tasks": "barberia_api.1|ip-172-31-15-215.ec2.internal|Running 7 minutes ago\nbarberia_api.2|ip-172-31-0-62.ec2.internal|Running about a minute ago\nbarberia_api.3|ip-172-31-0-62.ec2.internal|Running 36 seconds ago"
+      }
+    },
+    {
+      "name": "Duplicate event did not change DynamoDB record",
+      "passed": true,
+      "evidence": {
+        "eventId": "9e7b82f4-dfc7-4bb2-a84b-00e0d7c22d22",
+        "item": {
+          "eventId": {
+            "S": "9e7b82f4-dfc7-4bb2-a84b-00e0d7c22d22"
+          },
+          "citaId": {
+            "N": "4"
+          },
+          "estado": {
+            "S": "PROCESADA"
+          },
+          "procesadoEn": {
+            "S": "2026-12-07T01:56:37.406151+00:00"
+          }
+        }
+      }
+    },
+    {
+      "name": "PostgreSQL restart preserves cita, lectura and Flyway history",
+      "passed": true,
+      "evidence": {
+        "cita": {
+          "id": 4,
+          "nombreCliente": "Academy synthetic test",
+          "servicio": "Corte",
+          "fechaHora": "2026-12-20T15:30:00",
+          "precio": 12000,
+          "barbero": {
+            "id": 4,
+            "nombre": "Academy integration",
+            "especialidad": null,
+            "telefono": "12345678"
+          }
+        },
+        "lectura": {
+          "citaId": 4,
+          "leidaEn": "2026-12-07T01:56:41.702178Z"
+        },
+        "interruptionAt": "2026-12-07T02:04:31Z"
+      }
+    },
+    {
+      "name": "Notification task recreation preserves relational lectura",
+      "passed": true,
+      "evidence": true
+    },
+    {
+      "name": "Invalid event retried by Lambda and moved to DLQ",
+      "passed": true,
+      "evidence": {
+        "messageId": "cfa9043d-80ab-408b-97c5-e74c6c7625d1",
+        "body": {
+          "eventId": "invalid-2b906297-5d7b-4041-97ab-51e57ef3940e",
+          "tipo": "INVALID",
+          "citaId": -1
+        }
+      }
+    },
+    {
+      "name": "Cloud CRUD cleanup and HTTP 404 verified",
+      "passed": true,
+      "evidence": true
+    }
+  ],
+  "scaling": [
+    {
+      "replicas": 1,
+      "requests": 30,
+      "errors": 0,
+      "p50Ms": 14.507225499983178,
+      "p95Ms": 36.245613000005505,
+      "tasks": "barberia_api.1|ip-172-31-15-215.ec2.internal|Running 5 minutes ago"
+    },
+    {
+      "replicas": 2,
+      "requests": 60,
+      "errors": 0,
+      "p50Ms": 17.924355499985722,
+      "p95Ms": 304.44623599998977,
+      "tasks": "barberia_api.1|ip-172-31-15-215.ec2.internal|Running 6 minutes ago\nbarberia_api.2|ip-172-31-0-62.ec2.internal|Running 38 seconds ago"
+    },
+    {
+      "replicas": 3,
+      "requests": 90,
+      "errors": 0,
+      "p50Ms": 29.390419500032294,
+      "p95Ms": 349.40475999997034,
+      "tasks": "barberia_api.1|ip-172-31-15-215.ec2.internal|Running 7 minutes ago\nbarberia_api.2|ip-172-31-0-62.ec2.internal|Running about a minute ago\nbarberia_api.3|ip-172-31-0-62.ec2.internal|Running 36 seconds ago"
+    }
+  ],
+  "invalidMessageId": "cfa9043d-80ab-408b-97c5-e74c6c7625d1",
+  "status": "PASS",
+  "finishedAt": "2026-12-07T02:07:03Z",
+  "resolvedHarnessIssue": "Python 3.9 socket.timeout and empty AWS CLI responses handled; orphan DB task recovered through Swarm service update and restart condition any. Approved checks were not repeated."
+}

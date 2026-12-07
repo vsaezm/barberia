@@ -36,6 +36,9 @@ for name, source in [('images.tar', archive), ('deployment.tar.gz', archive.pare
 setup = (archive.parent / 'setup.sh').read_text()
 for node in ('worker', 'manager'):
     remote(node, setup)
+remote('manager', (archive.parent / 'bootstrap.sh').read_text())
+import time
+time.sleep(10)
 remote('manager', (archive.parent / 'deploy.sh').read_text())
 remote('manager', 'cd /opt/barberia\npython3 scripts/smoke.py')
 print('Academy deployment and end-to-end smoke passed for ' + revision)

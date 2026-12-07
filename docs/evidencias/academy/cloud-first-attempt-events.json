@@ -1,0 +1,331 @@
+[
+  {
+    "LogicalResourceId": "CitaQueue",
+    "ResourceType": "AWS::SQS::Queue",
+    "Timestamp": "2026-12-07T01:43:44.116000+00:00",
+    "ResourceStatus": "DELETE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "QueueTlsPolicy",
+    "ResourceType": "AWS::SQS::QueuePolicy",
+    "Timestamp": "2026-12-07T01:43:43.723000+00:00",
+    "ResourceStatus": "DELETE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "Notifications",
+    "ResourceType": "AWS::DynamoDB::Table",
+    "Timestamp": "2026-12-07T01:43:41.008000+00:00",
+    "ResourceStatus": "DELETE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "Notifications",
+    "ResourceType": "AWS::DynamoDB::Table",
+    "Timestamp": "2026-12-07T01:43:29.680000+00:00",
+    "ResourceStatus": "DELETE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ProcessCita",
+    "ResourceType": "AWS::Lambda::Function",
+    "Timestamp": "2026-12-07T01:43:29.368000+00:00",
+    "ResourceStatus": "DELETE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ProcessLogs",
+    "ResourceType": "AWS::Logs::LogGroup",
+    "Timestamp": "2026-12-07T01:43:26.691000+00:00",
+    "ResourceStatus": "DELETE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ProcessCita",
+    "ResourceType": "AWS::Lambda::Function",
+    "Timestamp": "2026-12-07T01:43:25.728000+00:00",
+    "ResourceStatus": "DELETE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ProcessLogs",
+    "ResourceType": "AWS::Logs::LogGroup",
+    "Timestamp": "2026-12-07T01:43:25.726000+00:00",
+    "ResourceStatus": "DELETE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "Trigger",
+    "ResourceType": "AWS::Lambda::EventSourceMapping",
+    "Timestamp": "2026-12-07T01:43:25.384000+00:00",
+    "ResourceStatus": "DELETE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "Artifacts",
+    "ResourceType": "AWS::S3::Bucket",
+    "Timestamp": "2026-12-07T01:43:15.294000+00:00",
+    "ResourceStatus": "DELETE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "Artifacts",
+    "ResourceType": "AWS::S3::Bucket",
+    "Timestamp": "2026-12-07T01:43:13.866000+00:00",
+    "ResourceStatus": "DELETE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ArtifactsTls",
+    "ResourceType": "AWS::S3::BucketPolicy",
+    "Timestamp": "2026-12-07T01:43:13.476000+00:00",
+    "ResourceStatus": "DELETE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "QueueTlsPolicy",
+    "ResourceType": "AWS::SQS::QueuePolicy",
+    "Timestamp": "2026-12-07T01:43:12.427000+00:00",
+    "ResourceStatus": "DELETE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ArtifactsTls",
+    "ResourceType": "AWS::S3::BucketPolicy",
+    "Timestamp": "2026-12-07T01:43:12.386000+00:00",
+    "ResourceStatus": "DELETE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "Trigger",
+    "ResourceType": "AWS::Lambda::EventSourceMapping",
+    "Timestamp": "2026-12-07T01:43:12.382000+00:00",
+    "ResourceStatus": "DELETE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "barberia-eft-academy-cloud",
+    "ResourceType": "AWS::CloudFormation::Stack",
+    "Timestamp": "2026-12-07T01:43:09.946000+00:00",
+    "ResourceStatus": "DELETE_IN_PROGRESS",
+    "ResourceStatusReason": "The following resource(s) failed to create: [QueueTlsPolicy]. Delete requested by user."
+  },
+  {
+    "LogicalResourceId": "QueueTlsPolicy",
+    "ResourceType": "AWS::SQS::QueuePolicy",
+    "Timestamp": "2026-12-07T01:43:09.582000+00:00",
+    "ResourceStatus": "CREATE_FAILED",
+    "ResourceStatusReason": "Resource handler returned message: \"Value {\"Version\":\"2012-10-17\",\"Statement\":[{\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Action\":\"sqs:*\",\"Resource\":[\"arn:aws:sqs:us-east-1:214325065388:barberia-eft-academy-cloud-CitaQueue-pDgXliVKVkx9\",\"arn:aws:sqs:us-east-1:214325065388:barberia-eft-academy-cloud-DeadLetterQueue-2J7xcF7a8pp8\"],\"Effect\":\"Deny\",\"Principal\":\"*\",\"Sid\":\"DenyInsecureTransport\"}]} for parameter Policy is invalid. Reason: Each statement in the policy should have exactly one resource.. (Service: Sqs, Status Code: 400, Request ID: 63cf83a7-56ae-58f2-88cb-e03747c381d8) (SDK Attempt Count: 1)\" (RequestToken: 8571dbd8-3ac4-ae2c-06c7-3aeef9a0ce59, HandlerErrorCode: GeneralServiceException)"
+  },
+  {
+    "LogicalResourceId": "QueueTlsPolicy",
+    "ResourceType": "AWS::SQS::QueuePolicy",
+    "Timestamp": "2026-12-07T01:43:09.305000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Resource creation Initiated"
+  },
+  {
+    "LogicalResourceId": "Trigger",
+    "ResourceType": "AWS::Lambda::EventSourceMapping",
+    "Timestamp": "2026-12-07T01:42:47.124000+00:00",
+    "ResourceStatus": "CREATE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "Trigger",
+    "ResourceType": "AWS::Lambda::EventSourceMapping",
+    "Timestamp": "2026-12-07T01:42:40.354000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Resource creation Initiated"
+  },
+  {
+    "LogicalResourceId": "Trigger",
+    "ResourceType": "AWS::Lambda::EventSourceMapping",
+    "Timestamp": "2026-12-07T01:42:38.730000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "CitaQueue",
+    "ResourceType": "AWS::SQS::Queue",
+    "Timestamp": "2026-12-07T01:42:38.313000+00:00",
+    "ResourceStatus": "CREATE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "DeadLetterQueue",
+    "ResourceType": "AWS::SQS::Queue",
+    "Timestamp": "2026-12-07T01:42:36.580000+00:00",
+    "ResourceStatus": "CREATE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ProcessCita",
+    "ResourceType": "AWS::Lambda::Function",
+    "Timestamp": "2026-12-07T01:42:08.539000+00:00",
+    "ResourceStatus": "CREATE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ProcessCita",
+    "ResourceType": "AWS::Lambda::Function",
+    "Timestamp": "2026-12-07T01:42:00.113000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Resource creation Initiated"
+  },
+  {
+    "LogicalResourceId": "ProcessCita",
+    "ResourceType": "AWS::Lambda::Function",
+    "Timestamp": "2026-12-07T01:41:59.001000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "Notifications",
+    "ResourceType": "AWS::DynamoDB::Table",
+    "Timestamp": "2026-12-07T01:41:58.630000+00:00",
+    "ResourceStatus": "CREATE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ArtifactsTls",
+    "ResourceType": "AWS::S3::BucketPolicy",
+    "Timestamp": "2026-12-07T01:41:51.030000+00:00",
+    "ResourceStatus": "CREATE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ArtifactsTls",
+    "ResourceType": "AWS::S3::BucketPolicy",
+    "Timestamp": "2026-12-07T01:41:50.535000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Resource creation Initiated"
+  },
+  {
+    "LogicalResourceId": "ArtifactsTls",
+    "ResourceType": "AWS::S3::BucketPolicy",
+    "Timestamp": "2026-12-07T01:41:49.701000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "Artifacts",
+    "ResourceType": "AWS::S3::Bucket",
+    "Timestamp": "2026-12-07T01:41:48.646000+00:00",
+    "ResourceStatus": "CREATE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ProcessLogs",
+    "ResourceType": "AWS::Logs::LogGroup",
+    "Timestamp": "2026-12-07T01:41:43.711000+00:00",
+    "ResourceStatus": "CREATE_COMPLETE",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ProcessLogs",
+    "ResourceType": "AWS::Logs::LogGroup",
+    "Timestamp": "2026-12-07T01:41:43.430000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Eventual consistency check initiated"
+  },
+  {
+    "LogicalResourceId": "QueueTlsPolicy",
+    "ResourceType": "AWS::SQS::QueuePolicy",
+    "Timestamp": "2026-12-07T01:41:37.513000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "CitaQueue",
+    "ResourceType": "AWS::SQS::Queue",
+    "Timestamp": "2026-12-07T01:41:37.087000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Eventual consistency check initiated"
+  },
+  {
+    "LogicalResourceId": "CitaQueue",
+    "ResourceType": "AWS::SQS::Queue",
+    "Timestamp": "2026-12-07T01:41:36.620000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Resource creation Initiated"
+  },
+  {
+    "LogicalResourceId": "CitaQueue",
+    "ResourceType": "AWS::SQS::Queue",
+    "Timestamp": "2026-12-07T01:41:35.763000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "DeadLetterQueue",
+    "ResourceType": "AWS::SQS::Queue",
+    "Timestamp": "2026-12-07T01:41:35.331000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Eventual consistency check initiated"
+  },
+  {
+    "LogicalResourceId": "Artifacts",
+    "ResourceType": "AWS::S3::Bucket",
+    "Timestamp": "2026-12-07T01:41:35.253000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Resource creation Initiated"
+  },
+  {
+    "LogicalResourceId": "Notifications",
+    "ResourceType": "AWS::DynamoDB::Table",
+    "Timestamp": "2026-12-07T01:41:35.148000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Resource creation Initiated"
+  },
+  {
+    "LogicalResourceId": "DeadLetterQueue",
+    "ResourceType": "AWS::SQS::Queue",
+    "Timestamp": "2026-12-07T01:41:34.877000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Resource creation Initiated"
+  },
+  {
+    "LogicalResourceId": "ProcessLogs",
+    "ResourceType": "AWS::Logs::LogGroup",
+    "Timestamp": "2026-12-07T01:41:34.788000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "Resource creation Initiated"
+  },
+  {
+    "LogicalResourceId": "Notifications",
+    "ResourceType": "AWS::DynamoDB::Table",
+    "Timestamp": "2026-12-07T01:41:34.160000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "Artifacts",
+    "ResourceType": "AWS::S3::Bucket",
+    "Timestamp": "2026-12-07T01:41:34.143000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "DeadLetterQueue",
+    "ResourceType": "AWS::SQS::Queue",
+    "Timestamp": "2026-12-07T01:41:34.129000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "ProcessLogs",
+    "ResourceType": "AWS::Logs::LogGroup",
+    "Timestamp": "2026-12-07T01:41:34.120000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": null
+  },
+  {
+    "LogicalResourceId": "barberia-eft-academy-cloud",
+    "ResourceType": "AWS::CloudFormation::Stack",
+    "Timestamp": "2026-12-07T01:41:30.008000+00:00",
+    "ResourceStatus": "CREATE_IN_PROGRESS",
+    "ResourceStatusReason": "User Initiated"
+  }
+]

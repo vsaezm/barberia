@@ -1,0 +1,2 @@
+barberia_notificaciones.1.leux0huyt8zehgt8p3epqa756|Up 3 minutes (healthy)|barberia-eft-phase08-notificaciones:local
+barberia_db.1.q3cn319sbh6j3a0rfztwdeiv3|Up 4 minutes (healthy)|postgres:16-alpine

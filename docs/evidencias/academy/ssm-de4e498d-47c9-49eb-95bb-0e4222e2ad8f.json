@@ -1,0 +1,10 @@
+{
+  "CommandId": "de4e498d-47c9-49eb-95bb-0e4222e2ad8f",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Failed",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-12-07T02:01:29.111Z",
+  "ExecutionEndDateTime": "2026-12-07T02:04:31.111Z",
+  "StandardOutputContent": "",
+  "StandardErrorContent": "Traceback (most recent call last):\n  File \"/opt/barberia/scripts/academy_resume.py\", line 18, in <module>\n    cita = test.wait(lambda: test.http('GET', 8080, f'/api/citas/{cid}'))\n  File \"/opt/barberia/scripts/academy_integration.py\", line 49, in wait\n    raise TimeoutError('Condition did not converge')\nTimeoutError: Condition did not converge\nfailed to run commands: exit status 1"
+}

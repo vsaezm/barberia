@@ -1,0 +1,10 @@
+{
+  "CommandId": "5812e047-7749-4f58-bec6-32d1ef7565e5",
+  "InstanceId": "i-08877371990ecd348",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T02:07:11.638Z",
+  "ExecutionEndDateTime": "2026-12-07T02:07:13.638Z",
+  "StandardOutputContent": "barberia_api.2.jnvpzt3ua9k53wuucx2pjthul|Up 2 minutes (healthy)|barberia-eft-phase08-api:local\nbarberia_api.1.46csr55cc66hnf8oxe14q4g2e|Up 2 minutes (healthy)|barberia-eft-phase08-api:local\n{\"BlockIO\":\"0B / 127kB\",\"CPUPerc\":\"0.13%\",\"Container\":\"d4b255efae89\",\"ID\":\"d4b255efae89\",\"MemPerc\":\"35.69%\",\"MemUsage\":\"228.4MiB / 640MiB\",\"Name\":\"barberia_api.2.jnvpzt3ua9k53wuucx2pjthul\",\"NetIO\":\"53.1kB / 72.4kB\",\"PIDs\":\"34\"}\n{\"BlockIO\":\"0B / 127kB\",\"CPUPerc\":\"0.13%\",\"Container\":\"a1548cf5429c\",\"ID\":\"a1548cf5429c\",\"MemPerc\":\"37.89%\",\"MemUsage\":\"242.5MiB / 640MiB\",\"Name\":\"barberia_api.1.46csr55cc66hnf8oxe14q4g2e\",\"NetIO\":\"55.9kB / 75.5kB\",\"PIDs\":\"34\"}\n",
+  "StandardErrorContent": "Picked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=65\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)\nPicked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=65\nopenjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)\nOpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)\n"
+}

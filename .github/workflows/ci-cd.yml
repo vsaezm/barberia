@@ -10,6 +10,10 @@ on:
         description: 'Desplegar Academy con runner local y laboratorio activo dentro del presupuesto'
         type: boolean
         default: false
+      runner_label:
+        description: Etiqueta exclusiva del runner efimero revisado
+        type: string
+        default: disabled
 concurrency:
   group: barberia-${{ github.ref }}
   cancel-in-progress: false
@@ -64,10 +68,10 @@ jobs:
             postman-results.xml
   deploy-academy:
     needs: build-test
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy_cloud && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_cloud && github.ref == 'refs/heads/main' && github.actor == 'vsaezm' && github.repository == 'vsaezm/barberia'
     # Dedicated local runner: uses its existing named AWS profile, never copied lab credentials.
     # Register only after the owner authorizes GitHub publication and runner registration.
-    runs-on: [self-hosted, Windows, barberia-academy]
+    runs-on: [self-hosted, Windows, '${{ inputs.runner_label }}']
     environment: academy
     timeout-minutes: 35
     permissions:
@@ -75,12 +79,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build, transfer privately, deploy over SSM and test
-        shell: pwsh
+        shell: powershell
         env:
           AWS_PROFILE: barberia-academy
           AWS_REGION: us-east-1
           PYTHONUTF8: '1'
-        run: python scripts/academy_pipeline.py
+        run: |
+          & $env:BARBERIA_PYTHON scripts/academy_pipeline.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Archive cloud deployment evidence
         if: always()
         uses: actions/upload-artifact@v4

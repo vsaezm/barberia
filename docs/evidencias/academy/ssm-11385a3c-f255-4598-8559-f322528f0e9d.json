@@ -1,0 +1,10 @@
+{
+  "CommandId": "11385a3c-f255-4598-8559-f322528f0e9d",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T02:06:00.926Z",
+  "ExecutionEndDateTime": "2026-12-07T02:06:00.926Z",
+  "StandardOutputContent": "{\"status\": \"FAIL\", \"checks\": 9, \"last\": \"Notification task recreation preserves relational lectura\", \"error\": \"Expecting value: line 1 column 1 (char 0)\"}\nID             NAME                      MODE         REPLICAS   IMAGE                                       PORTS\n3oofqyqx1hn9   barberia_api              replicated   3/3        barberia-eft-phase08-api:local              *:8080->8080/tcp\npjeoh3vp96fq   barberia_db               replicated   1/1        postgres:16-alpine                          \nh3rq3jwbcx5r   barberia_notificaciones   replicated   1/1        barberia-eft-phase08-notificaciones:local   *:8081->8081/tcp\n",
+  "StandardErrorContent": ""
+}

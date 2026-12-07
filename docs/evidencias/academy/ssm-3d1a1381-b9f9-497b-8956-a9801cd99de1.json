@@ -1,0 +1,10 @@
+{
+  "CommandId": "3d1a1381-b9f9-497b-8956-a9801cd99de1",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Failed",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-12-07T02:05:05.721Z",
+  "ExecutionEndDateTime": "2026-12-07T02:05:59.721Z",
+  "StandardOutputContent": "PASS: PostgreSQL restart preserves cita, lectura and Flyway history\nPASS: Notification task recreation preserves relational lectura\n",
+  "StandardErrorContent": "Traceback (most recent call last):\n  File \"/opt/barberia/scripts/academy_resume.py\", line 42, in <module>\n    test.record('Invalid event retried by Lambda and moved to DLQ', test.wait(received, 650))\n  File \"/opt/barberia/scripts/academy_integration.py\", line 43, in wait\n    value = test()\n  File \"/opt/barberia/scripts/academy_resume.py\", line 36, in received\n    messages = test.aws('sqs', 'receive-message', '--queue-url', dlq, '--wait-time-seconds', '10', '--visibility-timeout', '30').get('Messages', [])\n  File \"/opt/barberia/scripts/academy_integration.py\", line 25, in aws\n    return json.loads(command('aws', *args, '--region', 'us-east-1', '--output', 'json'))\n  File \"/usr/lib64/python3.9/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n  File \"/usr/lib64/python3.9/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n  File \"/usr/lib64/python3.9/json/decoder.py\", line 355, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\nfailed to run commands: exit status 1"
+}

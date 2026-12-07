@@ -1,0 +1,2 @@
+{"BlockIO":"0B / 94.2kB","CPUPerc":"0.16%","Container":"407528a82f22","ID":"407528a82f22","MemPerc":"43.13%","MemUsage":"220.8MiB / 512MiB","Name":"barberia_notificaciones.1.leux0huyt8zehgt8p3epqa756","NetIO":"20.5kB / 24.8kB","PIDs":"33"}
+{"BlockIO":"0B / 717kB","CPUPerc":"0.11%","Container":"47edd5efcca6","ID":"47edd5efcca6","MemPerc":"8.86%","MemUsage":"45.35MiB / 512MiB","Name":"barberia_db.1.q3cn319sbh6j3a0rfztwdeiv3","NetIO":"303kB / 215kB","PIDs":"19"}

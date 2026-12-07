@@ -1,0 +1,156 @@
+[
+  {
+    "InstanceId": "i-08877371990ecd348",
+    "InstanceType": "t3.medium",
+    "State": {
+      "Code": 16,
+      "Name": "running"
+    },
+    "LaunchTime": "2026-12-07T01:41:54+00:00",
+    "PrivateIpAddress": "172.31.15.215",
+    "Placement": {
+      "AvailabilityZoneId": "use1-az1",
+      "GroupName": "",
+      "Tenancy": "default",
+      "AvailabilityZone": "us-east-1a"
+    },
+    "IamInstanceProfile": {
+      "Arn": "arn:aws:iam::214325065388:instance-profile/LabInstanceProfile",
+      "Id": "AIPATDZWE62WC5E7VF64C"
+    },
+    "MetadataOptions": {
+      "State": "applied",
+      "HttpTokens": "required",
+      "HttpPutResponseHopLimit": 2,
+      "HttpEndpoint": "enabled",
+      "HttpProtocolIpv6": "disabled",
+      "InstanceMetadataTags": "disabled"
+    },
+    "SecurityGroups": [
+      {
+        "GroupId": "sg-020e6a118e5c44f59",
+        "GroupName": "barberia-eft-academy-compute-SwarmSecurityGroup-O8sRhHF5gWMP"
+      }
+    ],
+    "BlockDeviceMappings": [
+      {
+        "DeviceName": "/dev/xvda",
+        "Ebs": {
+          "AttachTime": "2026-12-07T01:41:54.248000+00:00",
+          "DeleteOnTermination": true,
+          "Status": "attached",
+          "VolumeId": "vol-0434acbf9f2cb0dc6",
+          "EbsCardIndex": 0,
+          "TrimState": "disabled"
+        }
+      }
+    ],
+    "Tags": [
+      {
+        "Key": "aws:cloudformation:stack-id",
+        "Value": "arn:aws:cloudformation:us-east-1:214325065388:stack/barberia-eft-academy-compute/5c6aa510-f1df-11f1-94d7-12ffe817fc79"
+      },
+      {
+        "Key": "aws:cloudformation:stack-name",
+        "Value": "barberia-eft-academy-compute"
+      },
+      {
+        "Key": "Project",
+        "Value": "barberia-eft-academy"
+      },
+      {
+        "Key": "Name",
+        "Value": "barberia-eft-academy-compute-worker"
+      },
+      {
+        "Key": "aws:cloudformation:logical-id",
+        "Value": "Worker"
+      },
+      {
+        "Key": "aws:ec2launchtemplate:id",
+        "Value": "lt-01685cad651239fda"
+      },
+      {
+        "Key": "aws:ec2launchtemplate:version",
+        "Value": "1"
+      }
+    ]
+  },
+  {
+    "InstanceId": "i-0f6b207e80f0ef1a9",
+    "InstanceType": "t3.medium",
+    "State": {
+      "Code": 16,
+      "Name": "running"
+    },
+    "LaunchTime": "2026-12-07T01:41:54+00:00",
+    "PrivateIpAddress": "172.31.0.62",
+    "Placement": {
+      "AvailabilityZoneId": "use1-az1",
+      "GroupName": "",
+      "Tenancy": "default",
+      "AvailabilityZone": "us-east-1a"
+    },
+    "IamInstanceProfile": {
+      "Arn": "arn:aws:iam::214325065388:instance-profile/LabInstanceProfile",
+      "Id": "AIPATDZWE62WC5E7VF64C"
+    },
+    "MetadataOptions": {
+      "State": "applied",
+      "HttpTokens": "required",
+      "HttpPutResponseHopLimit": 2,
+      "HttpEndpoint": "enabled",
+      "HttpProtocolIpv6": "disabled",
+      "InstanceMetadataTags": "disabled"
+    },
+    "SecurityGroups": [
+      {
+        "GroupId": "sg-020e6a118e5c44f59",
+        "GroupName": "barberia-eft-academy-compute-SwarmSecurityGroup-O8sRhHF5gWMP"
+      }
+    ],
+    "BlockDeviceMappings": [
+      {
+        "DeviceName": "/dev/xvda",
+        "Ebs": {
+          "AttachTime": "2026-12-07T01:41:54.593000+00:00",
+          "DeleteOnTermination": true,
+          "Status": "attached",
+          "VolumeId": "vol-0947c73aee3ac40b5",
+          "EbsCardIndex": 0,
+          "TrimState": "disabled"
+        }
+      }
+    ],
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "barberia-eft-academy"
+      },
+      {
+        "Key": "Name",
+        "Value": "barberia-eft-academy-compute-manager"
+      },
+      {
+        "Key": "aws:ec2launchtemplate:version",
+        "Value": "1"
+      },
+      {
+        "Key": "aws:cloudformation:stack-id",
+        "Value": "arn:aws:cloudformation:us-east-1:214325065388:stack/barberia-eft-academy-compute/5c6aa510-f1df-11f1-94d7-12ffe817fc79"
+      },
+      {
+        "Key": "aws:cloudformation:logical-id",
+        "Value": "Manager"
+      },
+      {
+        "Key": "aws:cloudformation:stack-name",
+        "Value": "barberia-eft-academy-compute"
+      },
+      {
+        "Key": "aws:ec2launchtemplate:id",
+        "Value": "lt-01685cad651239fda"
+      }
+    ]
+  }
+]

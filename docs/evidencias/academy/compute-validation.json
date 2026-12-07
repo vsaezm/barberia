@@ -1,0 +1,33 @@
+{
+  "Parameters": [
+    {
+      "ParameterKey": "InstanceProfileName",
+      "DefaultValue": "LabInstanceProfile",
+      "NoEcho": false
+    },
+    {
+      "ParameterKey": "VpcId",
+      "NoEcho": false
+    },
+    {
+      "ParameterKey": "ManagerSubnetId",
+      "NoEcho": false,
+      "Description": "Subred de la VPC indicada con ruta a Internet para paquetes, AWS y registro."
+    },
+    {
+      "ParameterKey": "InstanceType",
+      "DefaultValue": "t3.medium",
+      "NoEcho": false
+    },
+    {
+      "ParameterKey": "WorkerSubnetId",
+      "NoEcho": false
+    },
+    {
+      "ParameterKey": "AmiId",
+      "DefaultValue": "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64",
+      "NoEcho": false
+    }
+  ],
+  "Description": "Barberia Academy - dos EC2 temporales, LabInstanceProfile, SSM, apagado a 3 horas"
+}

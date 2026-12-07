@@ -1,0 +1,56 @@
+{
+  "sha256": "2248f2297ea113b5163e74a731fc512d9073d285281fad2e4b2a0d3e582cdcce",
+  "bytes": 337100800,
+  "images": [
+    {
+      "Config": "blobs/sha256/6570c732f372eea018b8419fe337d5521ae3354fa948cd706299d9d819cb96d0",
+      "RepoTags": [
+        "barberia-eft-phase08-api:local"
+      ],
+      "Layers": [
+        "blobs/sha256/ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028",
+        "blobs/sha256/ad129bf2ca52600b20cc2e17f1f975681f4ab3627f58500ce91add541bea7be5",
+        "blobs/sha256/3523dd73a4c5a371c6170c15be5a01180e56e8ca3d13314031920d0cfeea7f8c",
+        "blobs/sha256/3d9d0311661500d0fb3124ef61932d4692f3a1b71ca90ffd04c93b65cc4cb8ac",
+        "blobs/sha256/665d06e9d1c9ad54e7d162522130572c2537c1aa7d2231430e708c37e6d4e8f1",
+        "blobs/sha256/2b5406476c4a3e453d4925d0bc2b991ff1e5f01b95f55282d1096fd9c56d7859",
+        "blobs/sha256/6c5249f77e68d80309f6d3e59fff44d1dd335343c6ba31a14581c3c85e6df374",
+        "blobs/sha256/73afdd9933f7323f3305cac0dc4a6dd671ab2bb7dd6c3d17dc0ee7287da4af00"
+      ]
+    },
+    {
+      "Config": "blobs/sha256/255d048e769a6162888ed28de327950ee2cd3b33d56c76fdc4f571411fb676cb",
+      "RepoTags": [
+        "barberia-eft-phase08-notificaciones:local"
+      ],
+      "Layers": [
+        "blobs/sha256/ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028",
+        "blobs/sha256/ad129bf2ca52600b20cc2e17f1f975681f4ab3627f58500ce91add541bea7be5",
+        "blobs/sha256/3523dd73a4c5a371c6170c15be5a01180e56e8ca3d13314031920d0cfeea7f8c",
+        "blobs/sha256/3d9d0311661500d0fb3124ef61932d4692f3a1b71ca90ffd04c93b65cc4cb8ac",
+        "blobs/sha256/665d06e9d1c9ad54e7d162522130572c2537c1aa7d2231430e708c37e6d4e8f1",
+        "blobs/sha256/2b5406476c4a3e453d4925d0bc2b991ff1e5f01b95f55282d1096fd9c56d7859",
+        "blobs/sha256/6c5249f77e68d80309f6d3e59fff44d1dd335343c6ba31a14581c3c85e6df374",
+        "blobs/sha256/bfd95344d457c0730cbf4e974f7c6868676008af2adb5a262b469ab31302b46f"
+      ]
+    },
+    {
+      "Config": "blobs/sha256/a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635",
+      "RepoTags": [
+        "postgres:16-alpine"
+      ],
+      "Layers": [
+        "blobs/sha256/881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17",
+        "blobs/sha256/6cedc56424d1d9ceb77134ef0c2ef3bd2479188a64eb446f783a5c884aecc3c2",
+        "blobs/sha256/59b353deb50eaa4fcd1796922026a0d8570745424c1334d6cdcf8ff4cf4c1d05",
+        "blobs/sha256/7a36a4ed41724c00ef6ea0773253040a8f61735b5ba14f6c359cd8af9c33ccfb",
+        "blobs/sha256/cc382d912eb7b39fe5b6dc88dc4685bb7b321cb97cb5f072663967304e0e424e",
+        "blobs/sha256/576cb8ef4643cf52bd00b72f62fd7a93596a644e1897135ae6f96c6bd8b36182",
+        "blobs/sha256/47714f1b82c2e1d4a644515bb9214b0874acd32191a99baf1d00ea9ef5c77495",
+        "blobs/sha256/8e5860b895aba3f3544448e9517ee30ca16be372e90f934c4ed06a7d9a6af2de",
+        "blobs/sha256/b9f6a8f632b2c0aec5ca58584acea8c075fc8e4a2ded53bb090fd0ea277a4e00",
+        "blobs/sha256/98e9a032676058fe224d8c481ca435f945661b3c07eac8d8df383dd2c82f7e74"
+      ]
+    }
+  ]
+}

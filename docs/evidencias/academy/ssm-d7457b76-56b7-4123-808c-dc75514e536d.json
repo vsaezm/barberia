@@ -1,0 +1,10 @@
+{
+  "CommandId": "d7457b76-56b7-4123-808c-dc75514e536d",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T01:53:29.495Z",
+  "ExecutionEndDateTime": "2026-12-07T01:53:32.495Z",
+  "StandardOutputContent": "http://127.0.0.1:8080/actuator/health\n{\"status\":\"UP\"}\nhttp://172.31.0.62:8080/actuator/health\n{\"status\":\"UP\"}\nhttp://172.31.15.215:8081/actuator/health\n\nnet.ipv4.ip_forward = 1\nnet.ipv4.conf.all.rp_filter = 0\n-P FORWARD DROP\n-A FORWARD -j DOCKER-INGRESS\n-A FORWARD -j DOCKER-USER\n-A FORWARD -j DOCKER-ISOLATION-STAGE-1\n-A FORWARD -o docker_gwbridge -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT\n-A FORWARD -o docker_gwbridge -j DOCKER\n-A FORWARD -i docker_gwbridge ! -o docker_gwbridge -j ACCEPT\n-A FORWARD -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT\n-A FORWARD -o docker0 -j DOCKER\n-A FORWARD -i docker0 ! -o docker0 -j ACCEPT\n-A FORWARD -i docker0 -o docker0 -j ACCEPT\n-A FORWARD -i docker_gwbridge -o docker_gwbridge -j DROP\n-N DOCKER-INGRESS\n-A DOCKER-INGRESS -p tcp -m tcp --dport 8081 -j DNAT --to-destination 172.18.0.2:8081\n-A DOCKER-INGRESS -p tcp -m tcp --dport 8080 -j DNAT --to-destination 172.18.0.2:8080\n-A DOCKER-INGRESS -j RETURN\n",
+  "StandardErrorContent": "curl: (28) Connection timed out after 3002 milliseconds\n"
+}

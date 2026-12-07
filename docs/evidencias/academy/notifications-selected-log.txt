@@ -1,0 +1,5 @@
+2026-12-07T02:05:15.680142450Z 2026-12-07T02:05:15.672Z  INFO 1 --- [notificaciones] [           main] c.e.n.NotificacionesApplication          : Starting NotificacionesApplication v0.0.1-SNAPSHOT using Java 17.0.21.1 with PID 1 (/app/app.jar started by app in /app)
+2026-12-07T02:05:15.681912591Z 2026-12-07T02:05:15.681Z  INFO 1 --- [notificaciones] [           main] c.e.n.NotificacionesApplication          : The following 1 profile is active: "cloud"
+2026-12-07T02:05:20.495130018Z 2026-12-07T02:05:20.494Z  INFO 1 --- [notificaciones] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.085s)
+2026-12-07T02:05:20.523335106Z 2026-12-07T02:05:20.522Z  INFO 1 --- [notificaciones] [           main] o.f.core.internal.command.DbMigrate      : Schema "notificaciones" is up to date. No migration necessary.
+2026-12-07T02:05:25.572480895Z 2026-12-07T02:05:25.572Z  INFO 1 --- [notificaciones] [           main] c.e.n.NotificacionesApplication          : Started NotificacionesApplication in 11.012 seconds (process running for 12.097)

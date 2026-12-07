@@ -1,0 +1,10 @@
+{
+  "CommandId": "2d464325-f3aa-47ce-97dc-c14cc1493639",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T02:10:43.239Z",
+  "ExecutionEndDateTime": "2026-12-07T02:10:43.239Z",
+  "StandardOutputContent": "-rw-r--r--. 1 root root 10428 Dec  7 02:08 /opt/barberia/postgres-backup.dump\n\n/opt/barberia/capture:\ntotal 308\n-rw-r--r--. 1 root root 198096 Dec  7 02:08 api.log\n-rw-r--r--. 1 root root   1997 Dec  7 02:08 backup-contents.txt\n-rw-r--r--. 1 root root     74 Dec  7 02:08 flyway.txt\n-rw-r--r--. 1 root root   3677 Dec  7 02:08 integration-interrupted.json\n-rw-r--r--. 1 root root   5121 Dec  7 02:08 integration-result.json\n-rw-r--r--. 1 root root    246 Dec  7 02:08 java-runtime.txt\n-rw-r--r--. 1 root root    199 Dec  7 02:08 manager-containers.txt\n-rw-r--r--. 1 root root    464 Dec  7 02:08 manager-resources.jsonl\n-rw-r--r--. 1 root root     87 Dec  7 02:08 postgres-backup.sha256\n-rw-r--r--. 1 root root    343 Dec  7 02:08 swarm-nodes.txt\n-rw-r--r--. 1 root root    477 Dec  7 02:08 swarm-services.txt\n-rw-r--r--. 1 root root   4537 Dec  7 02:08 swarm-tasks.txt\ndockerd               27:04\ndocker                02:19\n",
+  "StandardErrorContent": ""
+}

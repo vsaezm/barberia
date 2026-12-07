@@ -1,0 +1,10 @@
+{
+  "CommandId": "3588601f-6bc4-471f-8e26-9cd8f9b4b68c",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T01:58:06.367Z",
+  "ExecutionEndDateTime": "2026-12-07T01:58:06.367Z",
+  "StandardOutputContent": "{\n  \"startedAt\": \"2026-12-07T01:56:33Z\",\n  \"checks\": [\n    {\n      \"name\": \"Both cloud health endpoints UP\",\n      \"passed\": true,\n      \"evidence\": [\n        {\n          \"status\": \"UP\"\n        },\n        {\n          \"status\": \"UP\"\n        }\n      ]\n    },\n    {\n      \"name\": \"PostgreSQL Flyway three successful migrations\",\n      \"passed\": true,\n      \"evidence\": \"notificaciones|1|-760091067|t\\npublic|1|1805796174|t\\npublic|2|1429633102|t\"\n    },\n    {\n      \"name\": \"API transactional outbox -> SQS -> Lambda -> DynamoDB -> notifications\",\n      \"passed\": true,\n      \"evidence\": [\n        {\n          \"eventId\": \"9e7b82f4-dfc7-4bb2-a84b-00e0d7c22d22\",\n          \"citaId\": 4,\n          \"estado\": \"PROCESADA\",\n          \"procesadoEn\": \"2026-12-07T01:56:37.406151+00:00\"\n        }\n      ]\n    },\n    {\n      \"name\": \"1 replicas under real HTTP load, persisted cita retained\",\n      \"passed\": true,\n      \"evidence\": {\n        \"replicas\": 1,\n        \"requests\": 30,\n        \"errors\": 0,\n        \"p50Ms\": 14.507225499983178,\n        \"p95Ms\": 36.245613000005505,\n        \"tasks\": \"barberia_api.1|ip-172-31-15-215.ec2.internal|Running 5 minutes ago\"\n      }\n    }\n  ],\n  \"scaling\": [\n    {\n      \"replicas\": 1,\n      \"requests\": 30,\n      \"errors\": 0,\n      \"p50Ms\": 14.507225499983178,\n      \"p95Ms\": 36.245613000005505,\n      \"tasks\": \"barberia_api.1|ip-172-31-15-215.ec2.internal|Running 5 minutes ago\"\n    }\n  ],\n  \"invalidMessageId\": \"cfa9043d-80ab-408b-97c5-e74c6c7625d1\"\n}",
+  "StandardErrorContent": ""
+}

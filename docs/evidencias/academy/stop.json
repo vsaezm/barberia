@@ -1,0 +1,29 @@
+{
+  "requestedAtUtc": "2026-12-07T02:12:58.408083+00:00",
+  "response": {
+    "StoppingInstances": [
+      {
+        "InstanceId": "i-0f6b207e80f0ef1a9",
+        "CurrentState": {
+          "Code": 64,
+          "Name": "stopping"
+        },
+        "PreviousState": {
+          "Code": 16,
+          "Name": "running"
+        }
+      },
+      {
+        "InstanceId": "i-08877371990ecd348",
+        "CurrentState": {
+          "Code": 64,
+          "Name": "stopping"
+        },
+        "PreviousState": {
+          "Code": 16,
+          "Name": "running"
+        }
+      }
+    ]
+  }
+}

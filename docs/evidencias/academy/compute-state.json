@@ -1,0 +1,87 @@
+{
+  "StackId": "arn:aws:cloudformation:us-east-1:214325065388:stack/barberia-eft-academy-compute/5c6aa510-f1df-11f1-94d7-12ffe817fc79",
+  "StackName": "barberia-eft-academy-compute",
+  "Description": "Barberia Academy - dos EC2 temporales, LabInstanceProfile, SSM, apagado a 3 horas",
+  "Parameters": [
+    {
+      "ParameterKey": "ManagerSubnetId",
+      "ParameterValue": "subnet-096daa978490d0e2f"
+    },
+    {
+      "ParameterKey": "InstanceProfileName",
+      "ParameterValue": "LabInstanceProfile"
+    },
+    {
+      "ParameterKey": "VpcId",
+      "ParameterValue": "vpc-0fd8d4d9e4e4a7c5d"
+    },
+    {
+      "ParameterKey": "InstanceType",
+      "ParameterValue": "t3.medium"
+    },
+    {
+      "ParameterKey": "WorkerSubnetId",
+      "ParameterValue": "subnet-096daa978490d0e2f"
+    },
+    {
+      "ParameterKey": "AmiId",
+      "ParameterValue": "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64",
+      "ResolvedValue": "ami-03131b864b200af53"
+    }
+  ],
+  "CreationTime": "2026-12-07T01:41:45.631000+00:00",
+  "RollbackConfiguration": {},
+  "StackStatus": "CREATE_COMPLETE",
+  "DisableRollback": false,
+  "DeploymentConfig": {
+    "Mode": "STANDARD",
+    "DisableRollback": false
+  },
+  "NotificationARNs": [],
+  "Outputs": [
+    {
+      "OutputKey": "ManagerPrivateIp",
+      "OutputValue": "172.31.0.62"
+    },
+    {
+      "OutputKey": "ManagerInstanceId",
+      "OutputValue": "i-0f6b207e80f0ef1a9"
+    },
+    {
+      "OutputKey": "WorkerPublicIp",
+      "OutputValue": "3.236.75.215"
+    },
+    {
+      "OutputKey": "SecurityGroupId",
+      "OutputValue": "sg-020e6a118e5c44f59"
+    },
+    {
+      "OutputKey": "ManagerPublicIp",
+      "OutputValue": "98.80.139.76"
+    },
+    {
+      "OutputKey": "WorkerInstanceId",
+      "OutputValue": "i-08877371990ecd348"
+    },
+    {
+      "OutputKey": "WorkerPrivateIp",
+      "OutputValue": "172.31.15.215"
+    }
+  ],
+  "Tags": [
+    {
+      "Key": "Project",
+      "Value": "barberia-eft-academy"
+    }
+  ],
+  "EnableTerminationProtection": false,
+  "DriftInformation": {
+    "StackDriftStatus": "NOT_CHECKED"
+  },
+  "LastOperations": [
+    {
+      "OperationType": "CREATE_STACK",
+      "OperationId": "5c6bb680-f1df-11f1-94d7-12ffe817fc79"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "CommandId": "cbc7ca52-2541-4684-b29f-7802139c6b29",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Cancelled",
+  "ResponseCode": 137,
+  "ExecutionStartDateTime": "2026-12-07T02:08:20.796Z",
+  "ExecutionEndDateTime": "2026-12-07T02:11:24.796Z",
+  "StandardOutputContent": "",
+  "StandardErrorContent": ""
+}

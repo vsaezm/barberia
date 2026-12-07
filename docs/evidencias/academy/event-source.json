@@ -1,0 +1,21 @@
+{
+  "EventSourceMappings": [
+    {
+      "UUID": "6ece8fbf-d0d1-4738-b59b-af91e9ddd2a9",
+      "BatchSize": 5,
+      "MaximumBatchingWindowInSeconds": 0,
+      "EventSourceArn": "arn:aws:sqs:us-east-1:214325065388:barberia-eft-academy-cloud-CitaQueue-0C2X1PnckJc5",
+      "ScalingConfig": {
+        "MaximumConcurrency": 2
+      },
+      "FunctionArn": "arn:aws:lambda:us-east-1:214325065388:function:barberia-eft-academy-process-cita",
+      "LastModified": "2026-12-06T22:47:30.871000-03:00",
+      "State": "Enabled",
+      "StateTransitionReason": "USER_INITIATED",
+      "FunctionResponseTypes": [
+        "ReportBatchItemFailures"
+      ],
+      "EventSourceMappingArn": "arn:aws:lambda:us-east-1:214325065388:event-source-mapping:6ece8fbf-d0d1-4738-b59b-af91e9ddd2a9"
+    }
+  ]
+}

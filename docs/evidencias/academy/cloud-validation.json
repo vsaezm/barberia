@@ -1,0 +1,14 @@
+{
+  "Parameters": [
+    {
+      "ParameterKey": "LabRoleArn",
+      "NoEcho": false
+    },
+    {
+      "ParameterKey": "ProjectName",
+      "DefaultValue": "barberia-eft-academy",
+      "NoEcho": false
+    }
+  ],
+  "Description": "Barberia EFT - recursos serverless y perfil de nodos"
+}

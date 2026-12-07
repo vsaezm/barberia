@@ -1,0 +1,42 @@
+;
+; Archive created at 2026-12-07 02:08:24 UTC
+;     dbname: barberia
+;     TOC Entries: 31
+;     Compression: gzip
+;     Dump Version: 1.15-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 16.16
+;     Dumped by pg_dump version: 16.16
+;
+;
+; Selected TOC Entries:
+;
+6; 2615 16428 SCHEMA - notificaciones barberia
+222; 1259 16429 TABLE notificaciones flyway_schema_history barberia
+223; 1259 16438 TABLE notificaciones lecturas barberia
+218; 1259 16400 TABLE public barberos barberia
+217; 1259 16399 SEQUENCE public barberos_id_barbero_seq barberia
+220; 1259 16408 TABLE public citas barberia
+219; 1259 16407 SEQUENCE public citas_id_cita_seq barberia
+216; 1259 16390 TABLE public flyway_schema_history barberia
+221; 1259 16422 TABLE public outbox barberia
+3492; 0 16429 TABLE DATA notificaciones flyway_schema_history barberia
+3493; 0 16438 TABLE DATA notificaciones lecturas barberia
+3488; 0 16400 TABLE DATA public barberos barberia
+3490; 0 16408 TABLE DATA public citas barberia
+3486; 0 16390 TABLE DATA public flyway_schema_history barberia
+3491; 0 16422 TABLE DATA public outbox barberia
+3500; 0 0 SEQUENCE SET public barberos_id_barbero_seq barberia
+3501; 0 0 SEQUENCE SET public citas_id_cita_seq barberia
+3338; 2606 16436 CONSTRAINT notificaciones flyway_schema_history flyway_schema_history_pk barberia
+3341; 2606 16442 CONSTRAINT notificaciones lecturas lecturas_pkey barberia
+3331; 2606 16406 CONSTRAINT public barberos barberos_pkey barberia
+3333; 2606 16415 CONSTRAINT public citas citas_pkey barberia
+3328; 2606 16397 CONSTRAINT public flyway_schema_history flyway_schema_history_pk barberia
+3336; 2606 16427 CONSTRAINT public outbox outbox_pkey barberia
+3339; 1259 16437 INDEX notificaciones flyway_schema_history_s_idx barberia
+3329; 1259 16398 INDEX public flyway_schema_history_s_idx barberia
+3334; 1259 16421 INDEX public idx_citas_barbero barberia
+3342; 2606 16416 FK CONSTRAINT public citas citas_id_barbero_fkey barberia

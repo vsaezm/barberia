@@ -1,0 +1,10 @@
+{
+  "CommandId": "5bc0cace-1c85-4df6-b25c-4695e4b01e82",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Failed",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-12-07T01:50:17.431Z",
+  "ExecutionEndDateTime": "2026-12-07T01:50:17.431Z",
+  "StandardOutputContent": "ID                            HOSTNAME                        STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION\nfs4lgl4gqiz10jj9wwotpoq6a *   ip-172-31-0-62.ec2.internal     Ready     Active         Leader           25.0.18\nzhr50h27zfoncnxohgawr8yv9     ip-172-31-15-215.ec2.internal   Ready     Active                          25.0.18\nCreating network barberia_backend\nCreating network barberia_cloud\nCreating service barberia_db\nCreating service barberia_api\n",
+  "StandardErrorContent": "failed to create service barberia_api: Error response from daemon: rpc error: code = InvalidArgument desc = ContainerSpec: \"barberia-eft-phase08-api:local\\r\" is not a valid repository/tag\nfailed to run commands: exit status 1"
+}

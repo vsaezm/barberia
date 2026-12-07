@@ -1,0 +1,10 @@
+{
+  "CommandId": "388a0aa1-d1aa-412a-a0d9-9f9840e47d81",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Cancelled",
+  "ResponseCode": 137,
+  "ExecutionStartDateTime": "2026-12-07T01:51:07.234Z",
+  "ExecutionEndDateTime": "2026-12-07T01:55:08.234Z",
+  "StandardOutputContent": "ID                            HOSTNAME                        STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION\nfs4lgl4gqiz10jj9wwotpoq6a *   ip-172-31-0-62.ec2.internal     Ready     Active         Leader           25.0.18\nzhr50h27zfoncnxohgawr8yv9     ip-172-31-15-215.ec2.internal   Ready     Active                          25.0.18\nUpdating service barberia_db (id: pjeoh3vp96fqv79ae231g1epj)\nCreating service barberia_api\nCreating service barberia_notificaciones\n",
+  "StandardErrorContent": "curl: (7) Failed to connect to localhost:8080 after 0 ms: Could not connect to server\ncurl: (7) Failed to connect to localhost:8080 after 0 ms: Could not connect to server\ncurl: (7) Failed to connect to localhost:8080 after 0 ms: Could not connect to server\ncurl: (7) Failed to connect to localhost:8080 after 0 ms: Could not connect to server\ncurl: (7) Failed to connect to localhost:8080 after 0 ms: Could not connect to server\n"
+}

@@ -1,0 +1,94 @@
+{
+  "StackResourceSummaries": [
+    {
+      "LogicalResourceId": "GossipTcp",
+      "PhysicalResourceId": "sgr-0ca06f2c05a666d66",
+      "ResourceType": "AWS::EC2::SecurityGroupIngress",
+      "LastUpdatedTimestamp": "2026-12-07T01:42:00.550000+00:00",
+      "ResourceStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackResourceDriftStatus": "NOT_CHECKED"
+      }
+    },
+    {
+      "LogicalResourceId": "GossipUdp",
+      "PhysicalResourceId": "sgr-03547fb10a14b738c",
+      "ResourceType": "AWS::EC2::SecurityGroupIngress",
+      "LastUpdatedTimestamp": "2026-12-07T01:42:00.503000+00:00",
+      "ResourceStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackResourceDriftStatus": "NOT_CHECKED"
+      }
+    },
+    {
+      "LogicalResourceId": "Manager",
+      "PhysicalResourceId": "i-0f6b207e80f0ef1a9",
+      "ResourceType": "AWS::EC2::Instance",
+      "LastUpdatedTimestamp": "2026-12-07T01:42:07.745000+00:00",
+      "ResourceStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackResourceDriftStatus": "NOT_CHECKED"
+      }
+    },
+    {
+      "LogicalResourceId": "ManagerControl",
+      "PhysicalResourceId": "sgr-0aaab6e26b0ab5305",
+      "ResourceType": "AWS::EC2::SecurityGroupIngress",
+      "LastUpdatedTimestamp": "2026-12-07T01:42:00.497000+00:00",
+      "ResourceStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackResourceDriftStatus": "NOT_CHECKED"
+      }
+    },
+    {
+      "LogicalResourceId": "NodeLaunchTemplate",
+      "PhysicalResourceId": "lt-01685cad651239fda",
+      "ResourceType": "AWS::EC2::LaunchTemplate",
+      "LastUpdatedTimestamp": "2026-12-07T01:41:51.436000+00:00",
+      "ResourceStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackResourceDriftStatus": "NOT_CHECKED"
+      }
+    },
+    {
+      "LogicalResourceId": "OverlayEncryption",
+      "PhysicalResourceId": "sgr-09ffcf338ef29525a",
+      "ResourceType": "AWS::EC2::SecurityGroupIngress",
+      "LastUpdatedTimestamp": "2026-12-07T01:42:00.558000+00:00",
+      "ResourceStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackResourceDriftStatus": "NOT_CHECKED"
+      }
+    },
+    {
+      "LogicalResourceId": "OverlayUdp",
+      "PhysicalResourceId": "sgr-08320fcbf9367951e",
+      "ResourceType": "AWS::EC2::SecurityGroupIngress",
+      "LastUpdatedTimestamp": "2026-12-07T01:42:00.543000+00:00",
+      "ResourceStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackResourceDriftStatus": "NOT_CHECKED"
+      }
+    },
+    {
+      "LogicalResourceId": "SwarmSecurityGroup",
+      "PhysicalResourceId": "sg-020e6a118e5c44f59",
+      "ResourceType": "AWS::EC2::SecurityGroup",
+      "LastUpdatedTimestamp": "2026-12-07T01:41:58.375000+00:00",
+      "ResourceStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackResourceDriftStatus": "NOT_CHECKED"
+      }
+    },
+    {
+      "LogicalResourceId": "Worker",
+      "PhysicalResourceId": "i-08877371990ecd348",
+      "ResourceType": "AWS::EC2::Instance",
+      "LastUpdatedTimestamp": "2026-12-07T01:42:07.630000+00:00",
+      "ResourceStatus": "CREATE_COMPLETE",
+      "DriftInformation": {
+        "StackResourceDriftStatus": "NOT_CHECKED"
+      }
+    }
+  ]
+}

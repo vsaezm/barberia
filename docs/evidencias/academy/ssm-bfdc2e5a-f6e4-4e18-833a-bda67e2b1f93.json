@@ -1,0 +1,10 @@
+{
+  "CommandId": "bfdc2e5a-f6e4-4e18-833a-bda67e2b1f93",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Failed",
+  "ResponseCode": 1,
+  "ExecutionStartDateTime": "2026-12-07T01:55:39.520Z",
+  "ExecutionEndDateTime": "2026-12-07T01:55:40.520Z",
+  "StandardOutputContent": "{\"status\":\"UP\"}{\"status\":\"UP\"}PASS: Both cloud health endpoints UP\n",
+  "StandardErrorContent": "Traceback (most recent call last):\n  File \"/opt/barberia/scripts/academy_integration.py\", line 64, in <module>\n    assert initial.count('|t') == 3, initial\nAssertionError: notificaciones|1|-760091067|t\nnotificaciones|||t\npublic|1|1805796174|t\npublic|2|1429633102|t\nfailed to run commands: exit status 1"
+}

@@ -1,0 +1,75 @@
+{
+  "Table": {
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "citaId",
+        "AttributeType": "N"
+      },
+      {
+        "AttributeName": "eventId",
+        "AttributeType": "S"
+      }
+    ],
+    "TableName": "barberia-eft-academy-cloud-Notifications-1U90ISZ0ZGL3X",
+    "KeySchema": [
+      {
+        "AttributeName": "eventId",
+        "KeyType": "HASH"
+      }
+    ],
+    "TableStatus": "ACTIVE",
+    "CreationDateTime": "2026-12-06T22:46:27.694000-03:00",
+    "ProvisionedThroughput": {
+      "NumberOfDecreasesToday": 0,
+      "ReadCapacityUnits": 0,
+      "WriteCapacityUnits": 0
+    },
+    "TableSizeBytes": 0,
+    "ItemCount": 0,
+    "TableArn": "arn:aws:dynamodb:us-east-1:214325065388:table/barberia-eft-academy-cloud-Notifications-1U90ISZ0ZGL3X",
+    "TableId": "c5719ecf-3664-49b1-ad49-7b4edec7e4b1",
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-12-06T22:46:27.694000-03:00"
+    },
+    "GlobalSecondaryIndexes": [
+      {
+        "IndexName": "CitaIndex",
+        "KeySchema": [
+          {
+            "AttributeName": "citaId",
+            "KeyType": "HASH"
+          }
+        ],
+        "Projection": {
+          "ProjectionType": "ALL"
+        },
+        "IndexStatus": "ACTIVE",
+        "ProvisionedThroughput": {
+          "NumberOfDecreasesToday": 0,
+          "ReadCapacityUnits": 0,
+          "WriteCapacityUnits": 0
+        },
+        "IndexSizeBytes": 0,
+        "ItemCount": 0,
+        "IndexArn": "arn:aws:dynamodb:us-east-1:214325065388:table/barberia-eft-academy-cloud-Notifications-1U90ISZ0ZGL3X/index/CitaIndex",
+        "WarmThroughput": {
+          "ReadUnitsPerSecond": 12000,
+          "WriteUnitsPerSecond": 4000,
+          "Status": "ACTIVE"
+        }
+      }
+    ],
+    "SSEDescription": {
+      "Status": "ENABLED",
+      "SSEType": "KMS",
+      "KMSMasterKeyArn": "arn:aws:kms:us-east-1:214325065388:key/a77928d8-49c6-40a3-a46a-3d573961f637"
+    },
+    "DeletionProtectionEnabled": false,
+    "WarmThroughput": {
+      "ReadUnitsPerSecond": 12000,
+      "WriteUnitsPerSecond": 4000,
+      "Status": "ACTIVE"
+    }
+  }
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608595285,
+    "message": "INIT_START Runtime Version: python:3.12.mainlinev2.v86\tRuntime Version ARN: arn:aws:lambda:us-east-1::runtime:9d15a516fef11563a8c452bd8d3fe5a5a120b73013e74783e925235557467534\n",
+    "ingestionTime": 1796608596824,
+    "eventId": "40065710504940811290542167063918571710519252491629363200"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608595613,
+    "message": "[INFO]\t2026-12-07T01:56:35.613Z\t\tFound credentials in environment variables.\n",
+    "ingestionTime": 1796608596824,
+    "eventId": "40065710512255455715660211454342287303947915065590939649"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608595702,
+    "message": "START RequestId: 2ef254da-be4b-574e-b2f5-374aaadabe33 Version: $LATEST\n",
+    "ingestionTime": 1796608596824,
+    "eventId": "40065710514240222038329436913938966230213619239623196674"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608595703,
+    "message": "[ERROR]\t2026-12-07T01:56:35.703Z\t2ef254da-be4b-574e-b2f5-374aaadabe33\tFallo mensaje cfa9043d-80ab-408b-97c5-e74c6c7625d1\nTraceback (most recent call last):\n  File \"/var/task/index.py\", line 16, in handler\n    raise ValueError(\"evento inv\u00c3\u0192\u00c2\u00a1lido\")\nValueError: evento inv\u00c3\u0192\u00c2\u00a1lido",
+    "ingestionTime": 1796608596824,
+    "eventId": "40065710514262522783527967537080501948486267601129177091"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608595714,
+    "message": "END RequestId: 2ef254da-be4b-574e-b2f5-374aaadabe33\n",
+    "ingestionTime": 1796608596824,
+    "eventId": "40065710514507830980711804391637394849485399577694961668"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608595714,
+    "message": "REPORT RequestId: 2ef254da-be4b-574e-b2f5-374aaadabe33\tDuration: 10.99 ms\tBilled Duration: 425 ms\tMemory Size: 128 MB\tMax Memory Used: 88 MB\tInit Duration: 413.40 ms\t\n",
+    "ingestionTime": 1796608596824,
+    "eventId": "40065710514507830980711804391637394849485399577694961669"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608597405,
+    "message": "START RequestId: 72cfb84d-8268-54c9-817e-dbdd96f9eea7 Version: $LATEST\n",
+    "ingestionTime": 1796608606431,
+    "eventId": "40065710552218391111427088135588576066226344321531445248"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608597694,
+    "message": "[INFO]\t2026-12-07T01:56:37.694Z\t72cfb84d-8268-54c9-817e-dbdd96f9eea7\tEvento procesado: 9e7b82f4-dfc7-4bb2-a84b-00e0d7c22d22\n",
+    "ingestionTime": 1796608606431,
+    "eventId": "40065710558663306473802438223492398647021720796759785473"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608597714,
+    "message": "END RequestId: 72cfb84d-8268-54c9-817e-dbdd96f9eea7\n",
+    "ingestionTime": 1796608606431,
+    "eventId": "40065710559109321377773050686323113012474688026879393794"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608597714,
+    "message": "REPORT RequestId: 72cfb84d-8268-54c9-817e-dbdd96f9eea7\tDuration: 307.92 ms\tBilled Duration: 308 ms\tMemory Size: 128 MB\tMax Memory Used: 90 MB\t\n",
+    "ingestionTime": 1796608606431,
+    "eventId": "40065710559109321377773050686323113012474688026879393795"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608601579,
+    "message": "START RequestId: 1e3486c2-9988-520b-9650-e5528d1c2b76 Version: $LATEST\n",
+    "ingestionTime": 1796608606431,
+    "eventId": "40065710645301701570093909128358664136260605247493701636"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608601614,
+    "message": "[INFO]\t2026-12-07T01:56:41.614Z\t1e3486c2-9988-520b-9650-e5528d1c2b76\tEvento procesado: 9e7b82f4-dfc7-4bb2-a84b-00e0d7c22d22\n",
+    "ingestionTime": 1796608606431,
+    "eventId": "40065710646082227652042480938312414275803297900203016197"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608601653,
+    "message": "END RequestId: 1e3486c2-9988-520b-9650-e5528d1c2b76\n",
+    "ingestionTime": 1796608606431,
+    "eventId": "40065710646951956714785175240832307288436583998936252422"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608601653,
+    "message": "REPORT RequestId: 1e3486c2-9988-520b-9650-e5528d1c2b76\tDuration: 73.91 ms\tBilled Duration: 74 ms\tMemory Size: 128 MB\tMax Memory Used: 90 MB\t\n",
+    "ingestionTime": 1796608606431,
+    "eventId": "40065710646951956714785175240832307288436583998936252423"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608715150,
+    "message": "START RequestId: 0d59ebd2-de99-5562-86d5-8842ca67ae5d Version: $LATEST\n",
+    "ingestionTime": 1796608724179,
+    "eventId": "40065713178019634512415310078060249769049360205919617024"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608715152,
+    "message": "[ERROR]\t2026-12-07T01:58:35.152Z\t0d59ebd2-de99-5562-86d5-8842ca67ae5d\tFallo mensaje cfa9043d-80ab-408b-97c5-e74c6c7625d1\nTraceback (most recent call last):\n  File \"/var/task/index.py\", line 16, in handler\n    raise ValueError(\"evento inv\u00c3\u0192\u00c2\u00a1lido\")\nValueError: evento inv\u00c3\u0192\u00c2\u00a1lido",
+    "ingestionTime": 1796608724179,
+    "eventId": "40065713178064236002812371324343321205594656928931577857"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608715173,
+    "message": "END RequestId: 0d59ebd2-de99-5562-86d5-8842ca67ae5d\n",
+    "ingestionTime": 1796608724179,
+    "eventId": "40065713178532551651981514410315571289320272520557166594"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608715173,
+    "message": "REPORT RequestId: 0d59ebd2-de99-5562-86d5-8842ca67ae5d\tDuration: 22.25 ms\tBilled Duration: 23 ms\tMemory Size: 128 MB\tMax Memory Used: 90 MB\t\n",
+    "ingestionTime": 1796608724179,
+    "eventId": "40065713178532551651981514410315571289320272520557166595"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608835173,
+    "message": "START RequestId: 10cfa3da-10c1-5c68-8f74-c04a05ae0757 Version: $LATEST\n",
+    "ingestionTime": 1796608844203,
+    "eventId": "40065715854621975475656291539702139718503662599523401728"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608835211,
+    "message": "[ERROR]\t2026-12-07T02:00:35.211Z\t10cfa3da-10c1-5c68-8f74-c04a05ae0757\tFallo mensaje cfa9043d-80ab-408b-97c5-e74c6c7625d1\nTraceback (most recent call last):\n  File \"/var/task/index.py\", line 16, in handler\n    raise ValueError(\"evento inv\u00c3\u0192\u00c2\u00a1lido\")\nValueError: evento inv\u00c3\u0192\u00c2\u00a1lido",
+    "ingestionTime": 1796608844203,
+    "eventId": "40065715855469403793200455219080497012864300336750657537"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608835252,
+    "message": "END RequestId: 10cfa3da-10c1-5c68-8f74-c04a05ae0757\n",
+    "ingestionTime": 1796608844203,
+    "eventId": "40065715856383734346340210767883461462042883158495854594"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608835252,
+    "message": "REPORT RequestId: 10cfa3da-10c1-5c68-8f74-c04a05ae0757\tDuration: 78.21 ms\tBilled Duration: 79 ms\tMemory Size: 128 MB\tMax Memory Used: 90 MB\t\n",
+    "ingestionTime": 1796608844203,
+    "eventId": "40065715856383734346340210767883461462042883158495854595"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608955192,
+    "message": "START RequestId: 406d8231-2073-5c4a-9a1f-e1a13594eb6d Version: $LATEST\n",
+    "ingestionTime": 1796608964219,
+    "eventId": "40065718531135113458103150508767501648610383633688100864"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608955193,
+    "message": "[ERROR]\t2026-12-07T02:02:35.193Z\t406d8231-2073-5c4a-9a1f-e1a13594eb6d\tFallo mensaje cfa9043d-80ab-408b-97c5-e74c6c7625d1\nTraceback (most recent call last):\n  File \"/var/task/index.py\", line 16, in handler\n    raise ValueError(\"evento inv\u00c3\u0192\u00c2\u00a1lido\")\nValueError: evento inv\u00c3\u0192\u00c2\u00a1lido",
+    "ingestionTime": 1796608964219,
+    "eventId": "40065718531157414203301681131909037366883031995194081281"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608955231,
+    "message": "END RequestId: 406d8231-2073-5c4a-9a1f-e1a13594eb6d\n",
+    "ingestionTime": 1796608964219,
+    "eventId": "40065718532004842520845844811287394661243669732421337090"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796608955232,
+    "message": "REPORT RequestId: 406d8231-2073-5c4a-9a1f-e1a13594eb6d\tDuration: 38.40 ms\tBilled Duration: 39 ms\tMemory Size: 128 MB\tMax Memory Used: 90 MB\t\n",
+    "ingestionTime": 1796608964219,
+    "eventId": "40065718532027143266044375434428930379516318093927317507"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796609075195,
+    "message": "START RequestId: 73844937-d7d1-5643-a67f-2aa7c18e3164 Version: $LATEST\n",
+    "ingestionTime": 1796609084220,
+    "eventId": "40065721207291439517373519507551084241486967173018812416"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796609075211,
+    "message": "[ERROR]\t2026-12-07T02:04:35.211Z\t73844937-d7d1-5643-a67f-2aa7c18e3164\tFallo mensaje cfa9043d-80ab-408b-97c5-e74c6c7625d1\nTraceback (most recent call last):\n  File \"/var/task/index.py\", line 16, in handler\n    raise ValueError(\"evento inv\u00c3\u0192\u00c2\u00a1lido\")\nValueError: evento inv\u00c3\u0192\u00c2\u00a1lido",
+    "ingestionTime": 1796609084220,
+    "eventId": "40065721207648251440550009477815655733849340957114499073"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796609075232,
+    "message": "END RequestId: 73844937-d7d1-5643-a67f-2aa7c18e3164\n",
+    "ingestionTime": 1796609084220,
+    "eventId": "40065721208116567089719152563787905817574956548740087810"
+  },
+  {
+    "logStreamName": "2026/12/07/[$LATEST]b917ff3de2a8445380943129df3b8af7",
+    "timestamp": 1796609075232,
+    "message": "REPORT RequestId: 73844937-d7d1-5643-a67f-2aa7c18e3164\tDuration: 36.21 ms\tBilled Duration: 37 ms\tMemory Size: 128 MB\tMax Memory Used: 90 MB\t\n",
+    "ingestionTime": 1796609084220,
+    "eventId": "40065721208116567089719152563787905817574956548740087811"
+  }
+]

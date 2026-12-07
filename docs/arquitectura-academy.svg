@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1400" height="1000" fill="#f8fafc"/>
+<rect x="30" y="20" width="1340" height="70" rx="12" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="700.0" y="63.666666666666664" font-family="Arial" font-size="26" text-anchor="middle" fill="#0f172a">Barbería EFT · AWS Academy · us-east-1 · cuenta 214325065388</text>
+<rect x="30" y="120" width="620" height="85" rx="12" fill="#e0e7ff" stroke="#94a3b8"/>
+<text x="340.0" y="155.33333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Equipo local · perfil barberia-academy</text>
+<text x="340.0" y="182.33333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">CloudFormation / SSM · artefactos en S3 privado</text>
+<rect x="750" y="120" width="620" height="85" rx="12" fill="#fef3c7" stroke="#94a3b8"/>
+<text x="1060.0" y="155.33333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">GitHub Actions preparado · runner Windows dedicado</text>
+<text x="1060.0" y="182.33333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Ejecución remota pendiente de autorización de publicación</text>
+<rect x="30" y="240" width="1340" height="70" rx="12" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="700.0" y="281.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">VPC existente · us-east-1a · SG propio sin ingreso público · IMDSv2 + LabInstanceProfile</text>
+<rect x="60" y="350" width="570" height="185" rx="12" fill="#dcfce7" stroke="#94a3b8"/>
+<text x="345.0" y="408.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">EC2 manager · t3.medium · 172.31.0.62</text>
+<text x="345.0" y="435.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Notificaciones Java 17 · lecturas JPA</text>
+<text x="345.0" y="462.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">PostgreSQL 16 · volumen gp3 · Flyway</text>
+<text x="345.0" y="489.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">i-0f6b207e80f0ef1a9</text>
+<rect x="770" y="350" width="570" height="185" rx="12" fill="#dcfce7" stroke="#94a3b8"/>
+<text x="1055.0" y="408.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">EC2 worker · t3.medium · 172.31.15.215</text>
+<text x="1055.0" y="435.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">API Spring Boot · Java 17 · 2 réplicas al cierre</text>
+<text x="1055.0" y="462.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Outbox transaccional · escalado validado 1/2/3</text>
+<text x="1055.0" y="489.3333333333333" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">i-08877371990ecd348</text>
+<path d="M630 440 L770 440" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="700" y="420" font-family="Arial" font-size="17" text-anchor="middle" fill="#334155">Overlay cifrada</text>
+<rect x="1010" y="630" width="330" height="100" rx="12" fill="#fef3c7" stroke="#94a3b8"/>
+<text x="1175.0" y="672.8333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Amazon SQS</text>
+<text x="1175.0" y="699.8333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Citas + DLQ</text>
+<rect x="520" y="630" width="330" height="100" rx="12" fill="#ffedd5" stroke="#94a3b8"/>
+<text x="685.0" y="672.8333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">AWS Lambda · Python 3.12</text>
+<text x="685.0" y="699.8333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">LabRole · lotes parciales</text>
+<rect x="60" y="630" width="300" height="100" rx="12" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="210.0" y="672.8333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">DynamoDB on-demand</text>
+<text x="210.0" y="699.8333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">eventId + GSI CitaIndex</text>
+<path d="M1175 535 L1175 630" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1255" y="588" font-family="Arial" font-size="17" text-anchor="middle" fill="#334155">Outbox / HTTPS</text>
+<path d="M1010 680 L850 680" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="930" y="662" font-family="Arial" font-size="17" text-anchor="middle" fill="#334155">Evento SQS</text>
+<path d="M520 680 L360 680" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="440" y="662" font-family="Arial" font-size="17" text-anchor="middle" fill="#334155">PutItem</text>
+<path d="M210 630 L210 535" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="300" y="588" font-family="Arial" font-size="17" text-anchor="middle" fill="#334155">Query HTTPS</text>
+<rect x="30" y="790" width="1340" height="170" rx="12" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="700.0" y="840.8333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Escalado API 1 / 2 / 3; PostgreSQL fijado al manager, sin replicación de base de datos.</text>
+<text x="700.0" y="867.8333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Dos EC2 independientes en una AZ: no acredita tolerancia a caída de AZ ni recuperación automática de PostgreSQL.</text>
+<text x="700.0" y="894.8333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Apagado a las 3 horas; respaldar y retirar recursos temporales para conservar crédito.</text>
+<text x="700.0" y="921.8333333333334" font-family="Arial" font-size="19" text-anchor="middle" fill="#0f172a">Las evidencias fechadas conservan el despliegue aunque los recursos se retiren después.</text>
+</svg>

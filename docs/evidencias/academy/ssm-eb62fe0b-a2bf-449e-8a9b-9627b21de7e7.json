@@ -1,0 +1,10 @@
+{
+  "CommandId": "eb62fe0b-a2bf-449e-8a9b-9627b21de7e7",
+  "InstanceId": "i-08877371990ecd348",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T01:53:58.480Z",
+  "ExecutionEndDateTime": "2026-12-07T01:53:58.480Z",
+  "StandardOutputContent": "barberia_api.1.ug8y09q9m7kgqs5k2scuttrpr|Up 2 minutes (healthy)\nbarberia_notificaciones.1.3scx823yatdabmhex762rwhcd|Up 2 minutes (healthy)\n[{\"Subnet\":\"10.0.0.0/24\",\"Gateway\":\"10.0.0.1\"}]\ndefault via 172.31.0.1 dev ens5 proto dhcp src 172.31.15.215 metric 512 \n172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown \n172.18.0.0/16 dev docker_gwbridge proto kernel scope link src 172.18.0.1 \n172.31.0.0/20 dev ens5 proto kernel scope link src 172.31.15.215 metric 512 \n172.31.0.1 dev ens5 proto dhcp scope link src 172.31.15.215 metric 512 \n172.31.0.2 dev ens5 proto dhcp scope link src 172.31.15.215 metric 512 \n-P PREROUTING ACCEPT\n-P INPUT ACCEPT\n-P FORWARD ACCEPT\n-P OUTPUT ACCEPT\n-P POSTROUTING ACCEPT\n-A OUTPUT -p udp -m owner ! --socket-exists -m udp --dport 4789 -m bpf --bytecode \"7,32 0 0 4294963252,7 0 0 0,64 0 0 4,116 0 0 8,21 1 0 4098,6 0 0 0,6 0 0 4294967295\" -j MARK --set-xmark 0xd0c4e3/0xffffffff\n-A OUTPUT -p udp -m owner ! --socket-exists -m udp --dport 4789 -m bpf --bytecode \"7,32 0 0 4294963252,7 0 0 0,64 0 0 4,116 0 0 8,21 1 0 4097,6 0 0 0,6 0 0 4294967295\" -j MARK --set-xmark 0xd0c4e3/0xffffffff\n-A OUTPUT -p udp -m udp --dport 4789 -m owner --socket-exists -m mark --mark 0xd0c4e3 -j MARK --set-xmark 0x0/0xffffffff\n",
+  "StandardErrorContent": ""
+}

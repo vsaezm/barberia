@@ -1,0 +1,10 @@
+{
+  "CommandId": "e8c11cae-1bae-400a-8336-5495c007be14",
+  "InstanceId": "i-0f6b207e80f0ef1a9",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T01:54:14.795Z",
+  "ExecutionEndDateTime": "2026-12-07T01:54:14.795Z",
+  "StandardOutputContent": "{\"status\":\"UP\"}[{\"Name\":\"ddff672f8e64\",\"IP\":\"172.31.0.62\"},{\"Name\":\"fc31204f9524\",\"IP\":\"172.31.15.215\"}]\n",
+  "StandardErrorContent": ""
+}

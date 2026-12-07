@@ -1,0 +1,10 @@
+{
+  "CommandId": "95353a46-cea0-41b2-ab30-19bf1c81f386",
+  "InstanceId": "i-08877371990ecd348",
+  "Status": "Success",
+  "ResponseCode": 0,
+  "ExecutionStartDateTime": "2026-12-07T01:45:59.575Z",
+  "ExecutionEndDateTime": "2026-12-07T01:45:59.575Z",
+  "StandardOutputContent": "\nstatus: done\nactive\nactive\nNEXT                        LEFT          LAST PASSED UNIT                    ACTIVATES\nMon 2026-12-07 04:41:59 UTC 2h 56min left -    -      barberia-autostop.timer barberia-autostop.service\n\n1 timers listed.\nPass --all to see loaded but inactive timers, too.\n25.0.18\naws-cli/2.38.0 Python/3.9.25 Linux/6.18.65-130.183.amzn2023.x86_64 source/x86_64.amzn.2023\n",
+  "StandardErrorContent": ""
+}

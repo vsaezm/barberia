@@ -1,0 +1,66 @@
+{
+  "StackId": "arn:aws:cloudformation:us-east-1:214325065388:stack/barberia-eft-academy-cloud/00b953f0-f1e0-11f1-94a4-0affd6c5ff67",
+  "StackName": "barberia-eft-academy-cloud",
+  "Description": "Barberia EFT - recursos serverless y perfil de nodos",
+  "Parameters": [
+    {
+      "ParameterKey": "LabRoleArn",
+      "ParameterValue": "arn:aws:iam::214325065388:role/LabRole"
+    },
+    {
+      "ParameterKey": "ProjectName",
+      "ParameterValue": "barberia-eft-academy"
+    }
+  ],
+  "CreationTime": "2026-12-07T01:46:21.279000+00:00",
+  "RollbackConfiguration": {},
+  "StackStatus": "CREATE_COMPLETE",
+  "DisableRollback": false,
+  "DeploymentConfig": {
+    "Mode": "STANDARD",
+    "DisableRollback": false
+  },
+  "NotificationARNs": [],
+  "Outputs": [
+    {
+      "OutputKey": "ArtifactBucket",
+      "OutputValue": "barberia-eft-academy-cloud-artifacts-p3soinoxpxnb"
+    },
+    {
+      "OutputKey": "TableName",
+      "OutputValue": "barberia-eft-academy-cloud-Notifications-1U90ISZ0ZGL3X"
+    },
+    {
+      "OutputKey": "FunctionName",
+      "OutputValue": "barberia-eft-academy-process-cita"
+    },
+    {
+      "OutputKey": "DeadLetterQueueUrl",
+      "OutputValue": "https://sqs.us-east-1.amazonaws.com/214325065388/barberia-eft-academy-cloud-DeadLetterQueue-UzR755tWdoLq"
+    },
+    {
+      "OutputKey": "QueueArn",
+      "OutputValue": "arn:aws:sqs:us-east-1:214325065388:barberia-eft-academy-cloud-CitaQueue-0C2X1PnckJc5"
+    },
+    {
+      "OutputKey": "QueueUrl",
+      "OutputValue": "https://sqs.us-east-1.amazonaws.com/214325065388/barberia-eft-academy-cloud-CitaQueue-0C2X1PnckJc5"
+    }
+  ],
+  "Tags": [
+    {
+      "Key": "Project",
+      "Value": "barberia-eft-academy"
+    }
+  ],
+  "EnableTerminationProtection": false,
+  "DriftInformation": {
+    "StackDriftStatus": "NOT_CHECKED"
+  },
+  "LastOperations": [
+    {
+      "OperationType": "CREATE_STACK",
+      "OperationId": "00ba8c70-f1e0-11f1-94a4-0affd6c5ff67"
+    }
+  ]
+}
