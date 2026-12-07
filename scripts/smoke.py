@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import json, sys, time, urllib.request, urllib.error, uuid
-api = sys.argv[1].rstrip("/") if len(sys.argv)>1 else "http://localhost:8080"
-notification = sys.argv[2].rstrip("/") if len(sys.argv)>2 else "http://localhost:8081"
+api = sys.argv[1].rstrip("/") if len(sys.argv)>1 else "http://127.0.0.1:8080"
+notification = sys.argv[2].rstrip("/") if len(sys.argv)>2 else "http://127.0.0.1:8081"
 def call(method, url, data=None, expected=200):
     req=urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None,
         method=method, headers={"Content-Type":"application/json"})

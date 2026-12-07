@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       deploy_cloud:
-        description: 'Publicar imágenes y desplegar AWS (requiere autorización y recursos preparados)'
+        description: 'Desplegar Academy con runner local y laboratorio activo dentro del presupuesto'
         type: boolean
         default: false
 concurrency:
@@ -45,7 +45,8 @@ jobs:
       - name: Validate infrastructure without AWS access
         run: |
           python3 -m pip install cfn-lint==1.61.0
-          cfn-lint -t infra/cloud.yml infra/compute.yml
+          cfn-lint -t infra/cloud.yml infra/compute.yml infra/academy-cloud.yml infra/academy-compute.yml
+          python3 scripts/test_academy_infra.py
           bash -n scripts/bootstrap-swarm.sh
           bash -n scripts/deploy.sh
       - name: Verify persistence across JVM restarts
@@ -61,89 +62,28 @@ jobs:
             notificaciones/target/*.jar
             notificaciones/target/surefire-reports/
             postman-results.xml
-  images:
+  deploy-academy:
     needs: build-test
     if: github.event_name == 'workflow_dispatch' && inputs.deploy_cloud && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    # Dedicated local runner: uses its existing named AWS profile, never copied lab credentials.
+    # Register only after the owner authorizes GitHub publication and runner registration.
+    runs-on: [self-hosted, Windows, barberia-academy]
+    environment: academy
+    timeout-minutes: 35
     permissions:
       contents: read
-      packages: write
-    outputs:
-      api: ${{ steps.push.outputs.api }}
-      notifications: ${{ steps.push.outputs.notifications }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build and push immutable images
-        id: push
+      - name: Build, transfer privately, deploy over SSM and test
+        shell: pwsh
         env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          BASE="ghcr.io/${GITHUB_REPOSITORY,,}"
-          API="$BASE-api:$GITHUB_SHA"
-          NOTIF="$BASE-notificaciones:$GITHUB_SHA"
-          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker build -t "$API" .
-          docker build -f notificaciones/Dockerfile -t "$NOTIF" .
-          docker push "$API"
-          docker push "$NOTIF"
-          echo "api=$API" >> "$GITHUB_OUTPUT"
-          echo "notifications=$NOTIF" >> "$GITHUB_OUTPUT"
-  deploy:
-    needs: images
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: production
-    permissions:
-      contents: read
-      id-token: write
-    env:
-      AWS_REGION: ${{ vars.AWS_REGION }}
-      STACK: barberia-eft
-      API_IMAGE: ${{ needs.images.outputs.api }}
-      NOTIFICATION_IMAGE: ${{ needs.images.outputs.notifications }}
-      SSH_HOST: ${{ vars.SWARM_HOST }}
-      SSH_USER: ${{ vars.SWARM_USER }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v4
+          AWS_PROFILE: barberia-academy
+          AWS_REGION: us-east-1
+          PYTHONUTF8: '1'
+        run: python scripts/academy_pipeline.py
+      - name: Archive cloud deployment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
-      - name: Create or update cloud resources
-        run: |
-          aws cloudformation validate-template --template-body file://infra/cloud.yml
-          aws cloudformation deploy --stack-name "$STACK" --template-file infra/cloud.yml --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset
-          output() {
-            aws cloudformation describe-stacks --stack-name "$STACK" --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue|[0]" --output text
-          }
-          echo "QUEUE_URL=$(output QueueUrl)" >> "$GITHUB_ENV"
-          echo "TABLE_NAME=$(output TableName)" >> "$GITHUB_ENV"
-          echo "FUNCTION_NAME=$(output FunctionName)" >> "$GITHUB_ENV"
-      - name: Verify managed cloud resources
-        run: |
-          aws sqs get-queue-attributes --queue-url "$QUEUE_URL" --attribute-names QueueArn
-          aws dynamodb describe-table --table-name "$TABLE_NAME" --query Table.TableStatus
-          aws lambda get-function-configuration --function-name "$FUNCTION_NAME" --query State
-          aws lambda list-event-source-mappings --function-name "$FUNCTION_NAME" --query "EventSourceMappings[?State=='Enabled'].UUID" --output text | grep -q .
-      - name: Deploy Swarm over verified SSH
-        env:
-          PRIVATE_KEY: ${{ secrets.SWARM_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.SWARM_KNOWN_HOSTS }}
-          GHCR_TOKEN: ${{ secrets.GHCR_READ_TOKEN }}
-          GHCR_USER: ${{ vars.GHCR_USER }}
-        run: |
-          set -euo pipefail
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          printf '%s\n' "$PRIVATE_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          TARGET="$SSH_USER@$SSH_HOST"
-          ssh "$TARGET" 'mkdir -p ~/barberia-eft'
-          scp docker-compose.yml scripts/deploy.sh scripts/smoke.py "$TARGET:~/barberia-eft/"
-          if [ -n "$GHCR_TOKEN" ]; then
-            printf '%s' "$GHCR_TOKEN" | ssh "$TARGET" "docker login ghcr.io -u '$GHCR_USER' --password-stdin"
-          fi
-          ssh "$TARGET" "cd ~/barberia-eft && API_IMAGE='$API_IMAGE' NOTIFICATION_IMAGE='$NOTIFICATION_IMAGE' AWS_REGION='$AWS_REGION' QUEUE_URL='$QUEUE_URL' TABLE_NAME='$TABLE_NAME' bash deploy.sh"
-          ssh "$TARGET" 'cd ~/barberia-eft && python3 smoke.py'
+          name: academy-deployment-evidence
+          path: docs/evidencias/academy/

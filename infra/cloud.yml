@@ -161,7 +161,7 @@ Resources:
   QueueTlsPolicy:
     Type: AWS::SQS::QueuePolicy
     Properties:
-      Queues: [!Ref CitaQueue, !Ref DeadLetterQueue]
+      Queues: [!Ref CitaQueue]
       PolicyDocument:
         Version: '2012-10-17'
         Statement:
@@ -169,7 +169,22 @@ Resources:
             Effect: Deny
             Principal: '*'
             Action: 'sqs:*'
-            Resource: [!GetAtt CitaQueue.Arn, !GetAtt DeadLetterQueue.Arn]
+            Resource: !GetAtt CitaQueue.Arn
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+  DeadLetterTlsPolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref DeadLetterQueue]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 'sqs:*'
+            Resource: !GetAtt DeadLetterQueue.Arn
             Condition:
               Bool:
                 aws:SecureTransport: 'false'
